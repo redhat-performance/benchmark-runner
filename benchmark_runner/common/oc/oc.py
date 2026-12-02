@@ -13,6 +13,7 @@ from benchmark_runner.common.oc.oc_exceptions import (PodNotCreateTimeout, PodNo
     ExecFailed, PodFailed, DVStatusTimeout, CSVNotCreateTimeout, UpgradeNotStartTimeout, OperatorInstallationTimeout, \
     OperatorUpgradeTimeout, ODFHealthCheckTimeout, NodeNotReady)
 from benchmark_runner.common.ssh.ssh import SSH
+from benchmark_runner.common.ssh.ssh_exceptions import SSHSubprocessError
 from benchmark_runner.main.environment_variables import environment_variables
 from benchmark_runner.common.oc.singleton_oc_login import SingletonOCLogin
 
@@ -424,7 +425,14 @@ class OC(SSH):
         """
         if not storage_class:
             return False
-        return storage_class in self.run(f"{self._cli} get sc {storage_class} -o name")
+        # A failed lookup must read as absent: the NotFound error text contains the requested
+        # name, so a substring match on unchecked output would report a missing class as existing
+        try:
+            output = self.run(f"{self._cli} get sc {storage_class} -o name", is_check=True)
+        except SSHSubprocessError:
+            return False
+        # Compare the exact '-o name' line so 'lvms' does not match 'lvms-nvme'
+        return f'storageclass.storage.k8s.io/{storage_class}' in output.decode().splitlines()
 
     def is_odf_installed(self):
         """

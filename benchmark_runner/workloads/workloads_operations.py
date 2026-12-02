@@ -257,7 +257,9 @@ class WorkloadsOperations:
             raise LVMSNotInstalled(f'storage class {storage_class} not found, set VM_STORAGE_CLASS to the LVMS storage class')
         if self._scale:
             # scale runs get a node per generated yaml from SCALE_NODES
-            if not all(self._scale_node_list):
+            # all([]) is True, so an empty list must be rejected explicitly or the run
+            # renders zero instances and "passes" verification
+            if not self._scale_node_list or not all(self._scale_node_list):
                 raise LVMSNotInstalled(f'empty node in SCALE_NODES: {self._scale_node_list}')
             return
         node = self.get_lvms_node()
