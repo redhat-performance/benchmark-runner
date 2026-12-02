@@ -584,12 +584,16 @@ class OC(SSH):
         """
         return self.run(fr""" {self._cli} get nodes -l node-role.kubernetes.io/master= -o jsonpath="{{range .items[*]}}{{.metadata.name}}{{'\n'}}{{end}}" """)
 
-    def get_worker_nodes(self):
+    def get_worker_nodes(self, is_check: bool = False):
         """
         This method returns worker nodes
+        :param is_check: raise SSHSubprocessError when the lookup fails instead of returning its output
         :return:
         """
-        return self.run(fr""" {self._cli} get nodes -l node-role.kubernetes.io/worker= -o jsonpath="{{range .items[*]}}{{.metadata.name}}{{'\n'}}{{end}}" """)
+        cmd = fr""" {self._cli} get nodes -l node-role.kubernetes.io/worker= -o jsonpath="{{range .items[*]}}{{.metadata.name}}{{'\n'}}{{end}}" """
+        if is_check:
+            return self.run(cmd, is_check=True).decode()
+        return self.run(cmd)
 
     @typechecked
     def wait_for_node_ready(self, node: str = None, wait_time: int = None, timeout: int = int(environment_variables.environment_variables_dict['timeout'])):

@@ -11,6 +11,7 @@ from multiprocessing import Process
 from benchmark_runner.common.logger.logger_time_stamp import logger_time_stamp
 from benchmark_runner.workloads.workloads_exceptions import ODFNotInstalled, CNVNotInstalled, KataNotInstalled, EmptyLSOPath, LVMSNotInstalled, MissingScaleNodes, BenchmarkRunnerError
 from benchmark_runner.common.oc.oc import OC
+from benchmark_runner.common.ssh.ssh_exceptions import SSHSubprocessError
 from benchmark_runner.common.virtctl.virtctl import Virtctl
 from benchmark_runner.common.elasticsearch.elasticsearch_operations import ElasticSearchOperations
 from benchmark_runner.main.environment_variables import environment_variables
@@ -241,7 +242,12 @@ class WorkloadsOperations:
         if not node and self._scale_node_list:
             node = self._scale_node_list[0]
         if not node:
-            worker_nodes = (self._oc.get_worker_nodes() or '').split()
+            # checked discovery: an unchecked lookup returns the error text (e.g. Forbidden),
+            # and its first word would be stored as the LVMS node and rendered as the hostname
+            try:
+                worker_nodes = (self._oc.get_worker_nodes(is_check=True) or '').split()
+            except SSHSubprocessError:
+                worker_nodes = []
             node = worker_nodes[0] if worker_nodes else ''
         return node
 
