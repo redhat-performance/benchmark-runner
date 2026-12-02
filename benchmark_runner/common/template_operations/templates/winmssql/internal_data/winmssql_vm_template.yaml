@@ -110,9 +110,6 @@ spec:
           requests:
             cpu: {{ database_requests_cpu }}
             memory: {{ database_requests_memory }}
-      {%- if storage_type == 'lvms' %}
-      # local storage cannot live-migrate
-      {%- endif %}
       evictionStrategy: {% if storage_type == 'lvms' %}None{% else %}LiveMigrate{% endif %}
       networks:
       - name: nic-0

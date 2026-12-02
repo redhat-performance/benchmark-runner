@@ -86,7 +86,6 @@ spec:
           requests:
             cpu: 32
             memory: 32G
-      # local storage cannot live-migrate
       evictionStrategy: None
       networks:
       - name: nic-0
