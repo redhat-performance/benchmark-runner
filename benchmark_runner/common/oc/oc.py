@@ -13,6 +13,7 @@ from benchmark_runner.common.oc.oc_exceptions import (PodNotCreateTimeout, PodNo
     ExecFailed, PodFailed, DVStatusTimeout, CSVNotCreateTimeout, UpgradeNotStartTimeout, OperatorInstallationTimeout, \
     OperatorUpgradeTimeout, ODFHealthCheckTimeout, NodeNotReady)
 from benchmark_runner.common.ssh.ssh import SSH
+from benchmark_runner.common.ssh.ssh_exceptions import SSHSubprocessError
 from benchmark_runner.main.environment_variables import environment_variables
 from benchmark_runner.common.oc.singleton_oc_login import SingletonOCLogin
 
@@ -416,6 +417,23 @@ class OC(SSH):
             return True
         return False
 
+    def is_storage_class_exists(self, storage_class: str) -> bool:
+        """
+        This method checks if a storage class exists
+        :param storage_class: storage class name
+        :return: True/False
+        """
+        if not storage_class:
+            return False
+        # A failed lookup must read as absent: the NotFound error text contains the requested
+        # name, so a substring match on unchecked output would report a missing class as existing
+        try:
+            output = self.run(f"{self._cli} get sc {storage_class} -o name", is_check=True)
+        except SSHSubprocessError:
+            return False
+        # Compare the exact '-o name' line so 'lvms' does not match 'lvms-nvme'
+        return f'storageclass.storage.k8s.io/{storage_class}' in output.decode().splitlines()
+
     def is_odf_installed(self):
         """
         This method checks if odf operator is installed
@@ -566,12 +584,16 @@ class OC(SSH):
         """
         return self.run(fr""" {self._cli} get nodes -l node-role.kubernetes.io/master= -o jsonpath="{{range .items[*]}}{{.metadata.name}}{{'\n'}}{{end}}" """)
 
-    def get_worker_nodes(self):
+    def get_worker_nodes(self, is_check: bool = False):
         """
         This method returns worker nodes
+        :param is_check: raise SSHSubprocessError when the lookup fails instead of returning its output
         :return:
         """
-        return self.run(fr""" {self._cli} get nodes -l node-role.kubernetes.io/worker= -o jsonpath="{{range .items[*]}}{{.metadata.name}}{{'\n'}}{{end}}" """)
+        cmd = fr""" {self._cli} get nodes -l node-role.kubernetes.io/worker= -o jsonpath="{{range .items[*]}}{{.metadata.name}}{{'\n'}}{{end}}" """
+        if is_check:
+            return self.run(cmd, is_check=True).decode()
+        return self.run(cmd)
 
     @typechecked
     def wait_for_node_ready(self, node: str = None, wait_time: int = None, timeout: int = int(environment_variables.environment_variables_dict['timeout'])):
