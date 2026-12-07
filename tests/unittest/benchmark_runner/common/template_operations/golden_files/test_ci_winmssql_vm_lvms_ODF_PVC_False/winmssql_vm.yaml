@@ -12,9 +12,18 @@ spec:
       labels:
         kubevirt.io/vm: windows-vm-deadbeef
     spec:
-      # LVMS is node-local: the VM must run on the node holding its golden DV
-      nodeSelector:
-        kubernetes.io/hostname: "pin-node-2"
+      # LVMS is node-local: the VM must run on the node holding its golden DV.
+      # Match the node name itself: the kubernetes.io/hostname label is not
+      # guaranteed to equal metadata.name on every cluster.
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - "pin-node-2"
       domain:
         clock:
           timer:
