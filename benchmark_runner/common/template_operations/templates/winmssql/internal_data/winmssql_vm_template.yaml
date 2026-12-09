@@ -12,6 +12,11 @@ metadata:
   {%- endif %}
   namespace: {{ namespace }}
 spec:
+  {%- if windows_vm_preference %}
+  # Guest defaults (virtio buses, TPM, Hyper-V features) matching the image in WINDOWS_URL
+  preference:
+    name: {{ windows_vm_preference }}
+  {%- endif %}
   {% if run_strategy -%}
   runStrategy: Always
   {%- else -%}

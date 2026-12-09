@@ -6,6 +6,9 @@ metadata:
     kubevirt.io/vm: winmssql-vm-deadbeef
   namespace: benchmark-runner
 spec:
+  # Guest defaults (virtio buses, TPM, Hyper-V features) matching the image in WINDOWS_URL
+  preference:
+    name: windows.2k25.virtio
   runStrategy: Halted
   template:
     metadata:

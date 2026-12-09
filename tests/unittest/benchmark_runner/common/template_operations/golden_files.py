@@ -6,7 +6,7 @@ import re
 import shutil
 import tempfile
 from benchmark_runner.main.environment_variables import environment_variables
-from benchmark_runner.common.template_operations.template_operations import TemplateOperations
+from benchmark_runner.common.template_operations.template_operations import TemplateOperations, get_windows_vm_preference
 from tests.unittest.benchmark_runner.common.template_operations.golden_files_exceptions import GoldenFileCheckFailed
 
 
@@ -28,7 +28,10 @@ class GoldenFiles:
         environment_variables.environment_variables_dict['elasticsearch'] = 'elasticsearch.example.com'
         environment_variables.environment_variables_dict['elasticsearch_port'] = '9999'
         environment_variables.environment_variables_dict['elasticsearch_url'] = 'http://elasticsearch.example.com:gol9999'
-        environment_variables.environment_variables_dict['windows_url'] = 'http://localhost:8083/winmssql2022.qcow2'
+        environment_variables.environment_variables_dict['windows_url'] = 'http://localhost:8083/windows_server_2k25.qcow2'
+        # goldens render the same preference the workload derives from WINDOWS_URL
+        environment_variables.environment_variables_dict['windows_vm_preference'] = get_windows_vm_preference(
+            windows_os=os.path.splitext(os.path.basename(environment_variables.environment_variables_dict['windows_url']))[0])
         environment_variables.environment_variables_dict['pin'] = True
         environment_variables.environment_variables_dict['pin_node1'] = 'pin-node-1'
         environment_variables.environment_variables_dict['pin_node2'] = 'pin-node-2'
