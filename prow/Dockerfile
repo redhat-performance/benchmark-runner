@@ -23,7 +23,7 @@ RUN python_patch=$(python3 /tmp/get_latest_python_patch.py ${python_version}) \
     && rm -rf Python-${python_full_version} Python-${python_full_version}.tgz \
     && python${python_version} -m pip install --upgrade pip \
     && python${python_version} -m pip install --upgrade benchmark-runner \
-    && curl -L "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/${OCP_CLIENT_VERSION}/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz" -o "/tmp/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz" \
+    && curl -L "https://mirror.openshift.com/pub/openshift-v5/clients/ocp/${OCP_CLIENT_VERSION}/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz" -o "/tmp/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz" \
     && tar -xzf /tmp/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz -C /usr/local/bin kubectl oc \
     && rm /tmp/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz \
     && curl -L "https://github.com/kubevirt/kubevirt/releases/download/v${VIRTCTL_VERSION}/virtctl-v${VIRTCTL_VERSION}-linux-amd64" -o /usr/local/bin/virtctl \

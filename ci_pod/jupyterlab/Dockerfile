@@ -21,7 +21,7 @@ RUN dnf update -y && \
     pip3 install --no-cache-dir jupyterlab=="$JUPYTERLAB_VERSION" bokeh  && \
     jupyter labextension install @jupyter-widgets/jupyterlab-manager && \
     # Install oc/kubectl client tools for OpenShift/Kubernetes
-    curl -L "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/$OCP_CLIENT_VERSION/openshift-client-linux-$OCP_CLIENT_VERSION.tar.gz" -o "/tmp/openshift-client-linux-$OCP_CLIENT_VERSION.tar.gz" && \
+    curl -L "https://mirror.openshift.com/pub/openshift-v5/clients/ocp/$OCP_CLIENT_VERSION/openshift-client-linux-$OCP_CLIENT_VERSION.tar.gz" -o "/tmp/openshift-client-linux-$OCP_CLIENT_VERSION.tar.gz" && \
     tar -xzvf "/tmp/openshift-client-linux-$OCP_CLIENT_VERSION.tar.gz" -C /tmp/ && \
     cp /tmp/kubectl /usr/local/bin/kubectl && \
     cp /tmp/oc /usr/local/bin/oc && \
