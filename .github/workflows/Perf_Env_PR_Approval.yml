@@ -35,7 +35,7 @@ jobs:
         env:
           OCP_CLIENT_VERSION: "4.20.9"
         run: |
-          curl -L "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/${OCP_CLIENT_VERSION}/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz" -o "/home/runner/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz"
+          curl -L "https://mirror.openshift.com/pub/openshift-v5/clients/ocp/${OCP_CLIENT_VERSION}/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz" -o "/home/runner/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz"
           tar -xzvf /home/runner/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz -C /home/runner/
           rm /home/runner/openshift-client-linux-${OCP_CLIENT_VERSION}.tar.gz
           cp /home/runner/kubectl /usr/local/bin/kubectl
