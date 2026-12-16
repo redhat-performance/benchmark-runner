@@ -745,7 +745,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
             + stateTimeline.withPluginVersion()
 
             + g.panel.stateTimeline.withTargets([
-              elasticsearch.withAlias('{{term vm_os_version.keyword}} : {{term vm_name_num.keyword}} : {{term db_type.keyword}}')
+              elasticsearch.withAlias('{{term vm_os_version.keyword}} : {{term vm_name_num.keyword}} : {{term db_type.keyword}} : {{term storage_type.keyword}}')
 
               + elasticsearch.withBucketAggs([
                 elasticsearch.bucketAggs.Terms.withField('vm_name_num.keyword')
@@ -766,6 +766,14 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
                 elasticsearch.bucketAggs.Terms.withField('vm_os_version.keyword')
                 + elasticsearch.bucketAggs.Terms.withId('5')
+                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
+                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
+                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
+                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
+                + elasticsearch.bucketAggs.Terms.withType('terms'),
+
+                elasticsearch.bucketAggs.Terms.withField('storage_type.keyword')
+                + elasticsearch.bucketAggs.Terms.withId('6')
                 + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
                 + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
                 + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')

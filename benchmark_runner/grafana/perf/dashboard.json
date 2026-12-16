@@ -3338,7 +3338,7 @@
                "pluginVersion": "v10.0.0",
                "targets": [
                   {
-                     "alias": "{{term vm_os_version.keyword}} : {{term vm_name_num.keyword}} : {{term db_type.keyword}}",
+                     "alias": "{{term vm_os_version.keyword}} : {{term vm_name_num.keyword}} : {{term db_type.keyword}} : {{term storage_type.keyword}}",
                      "bucketAggs": [
                         {
                            "field": "vm_name_num.keyword",
@@ -3365,6 +3365,17 @@
                         {
                            "field": "vm_os_version.keyword",
                            "id": "5",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "storage_type.keyword",
+                           "id": "6",
                            "settings": {
                               "min_doc_count": "1",
                               "order": "desc",
