@@ -36,6 +36,18 @@ class FioVM(WorkloadsOperations):
         self.__namespace = self._environment_variables_dict.get('namespace', 'benchmark-runner')
         self.__username = self._environment_variables_dict.get('vm_user', '') or 'fedora'
 
+    def _get_vm_yaml(self, vm_num: str = '') -> str:
+        """Return yaml path handling _scale/_lvms suffixes."""
+        base_name = self.__name
+        while base_name.endswith(('_scale', '_lvms')):
+            base_name = base_name.rsplit('_', 1)[0]
+        if vm_num:
+            return os.path.join(self._run_artifacts_path, f'{base_name}_{vm_num}.yaml')
+        if self._scale:
+            # fallback for scale caller without vm_num
+            return os.path.join(self._run_artifacts_path, f'{base_name}_0.yaml')
+        return os.path.join(self._run_artifacts_path, f'{base_name}.yaml')
+
     def _get_expected_file_count(self) -> int:
         """Wait for fio_summary.json — the last file created by the runner script"""
         return 1
@@ -148,7 +160,7 @@ class FioVM(WorkloadsOperations):
 
     def __create_vm_scale(self, vm_num: str):
         try:
-            self._oc.create_async(yaml=os.path.join(f'{self._run_artifacts_path}', f'{self.__name}_{vm_num}.yaml'))
+            self._oc.create_async(yaml=self._get_vm_yaml(vm_num))
             self._oc.wait_for_vm_create(vm_name=f'{self.__vm_name}-{vm_num}')
         except Exception as err:
             raise err
@@ -164,23 +176,28 @@ class FioVM(WorkloadsOperations):
             self._scp_and_parse_json_results(vm_name=scale_vm_name)
             self._collect_raw_fio_results(vm_name=scale_vm_name)
             self._oc.delete_vm_sync(
-                yaml=os.path.join(f'{self._run_artifacts_path}', f'{self.__name}_{vm_num}.yaml'),
+                yaml=self._get_vm_yaml(vm_num),
                 vm_name=scale_vm_name)
         except Exception as err:
             raise err
 
     def __delete_vm_scale(self, vm_num: str):
         try:
-            self._oc.delete_async(yaml=os.path.join(f'{self._run_artifacts_path}', f'{self.__name}_{vm_num}.yaml'))
+            self._oc.delete_async(yaml=self._get_vm_yaml(vm_num))
         except Exception as err:
             raise err
 
     @logger_time_stamp
     def run(self):
         try:
+            if 'lvms' in self._workload:
+                self.verify_lvms()
             if self._enable_prometheus_snapshot:
                 self._prometheus_metrics_operation.init_prometheus()
             workload = self._workload.removesuffix('_ephemeral')
+            # strip _lvms for template lookup but keep _scale handling via _get_vm_yaml
+            if workload.endswith('_lvms'):
+                workload = workload[:-5]
             self.__name = workload
             if self._run_type == 'test_ci':
                 self.__es_index = 'fio-test-ci-results'

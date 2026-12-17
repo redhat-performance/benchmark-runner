@@ -135,7 +135,9 @@ class EnvironmentVariables:
                                                          'vdbench_pod_ephemeral', 'vdbench_vm_ephemeral',
                                                          'fio_pod', 'fio_vm',
                                                          'fio_pod_ephemeral', 'fio_vm_ephemeral',
-                                                         'clusterbuster', 'bootstorm_vm', 'windows_vm', 'winmssql_vm', 'winfio_vm', 'winstress_vm', 'linstress_vm',
+                                                         'fio_vm_lvms', 'fio_vm_lvms_scale',
+                                                         'fio_pod_lvms', 'fio_pod_lvms_scale',
+                                                         'clusterbuster', 'bootstorm_vm', 'windows_vm', 'winmssql_vm', 'winfio_vm', 'winfio_vm_lvms', 'winfio_vm_lvms_scale', 'winstress_vm', 'linstress_vm',
                                                          'krknhub']
         # Workloads namespaces
         self._environment_variables_dict['workload_namespaces'] = {

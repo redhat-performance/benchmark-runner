@@ -26,6 +26,17 @@ spec:
         kubevirt.io/vm: winfio-{{ kind }}-{{ trunc_uuid }}
         {%- endif %}
     spec:
+      {%- if storage_type == 'lvms' %}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - "{{ scale_node if scale_node else lvms_node }}"
+      {%- endif %}
       domain:
         clock:
           timer:
@@ -105,7 +116,7 @@ spec:
           requests:
             cpu: {{ requests_cpu }}
             memory: {{ requests_memory }}
-      evictionStrategy: LiveMigrate
+      evictionStrategy: {% if storage_type == 'lvms' %}None{% else %}LiveMigrate{% endif %}
       networks:
       - name: nic-0
         pod: {}
@@ -145,6 +156,9 @@ spec:
   - metadata:
       annotations:
         descheduler.alpha.kubernetes.io/evict: "true"
+        {%- if storage_type == 'lvms' %}
+        volume.kubernetes.io/selected-node: {{ scale_node if scale_node else lvms_node }}
+        {%- endif %}
       {% if scale -%}
       name: winfio-{{ kind }}-root-disk-{{ trunc_uuid }}-{{ scale }}
       {%- else -%}
@@ -153,7 +167,9 @@ spec:
     spec:
       pvc:
         accessModes:
-        - ReadWriteMany
+        {%- if storage_type == 'lvms' %}
+        {%- endif %}
+        - {% if storage_type == 'lvms' %}ReadWriteOnce{% else %}ReadWriteMany{% endif %}
         resources:
           requests:
             storage: {{ storage }}
@@ -164,6 +180,17 @@ spec:
         snapshot:
           name: windows-golden-snapshot-{{ trunc_uuid }}
           namespace: {{ namespace }}
+        {%- elif storage_type == 'lvms' %}
+        {%- if cdi_source_type == 's3' %}
+        s3:
+          url: {{ url }}
+          {%- if cdi_source_s3_cred %}
+          secretRef: {{ cdi_source_s3_cred }}
+          {%- endif %}
+        {%- else %}
+        http:
+          url: {{ url }}
+        {%- endif %}
         {%- else %}
         pvc:
           namespace: {{ namespace }}
@@ -172,6 +199,9 @@ spec:
   - metadata:
       annotations:
         descheduler.alpha.kubernetes.io/evict: "true"
+        {%- if storage_type == 'lvms' %}
+        volume.kubernetes.io/selected-node: {{ scale_node if scale_node else lvms_node }}
+        {%- endif %}
       {% if scale -%}
       name: winfio-{{ kind }}-data-disk-{{ trunc_uuid }}-{{ scale }}
       {%- else -%}
@@ -180,7 +210,9 @@ spec:
     spec:
       pvc:
         accessModes:
-        - ReadWriteMany
+        {%- if storage_type == 'lvms' %}
+        {%- endif %}
+        - {% if storage_type == 'lvms' %}ReadWriteOnce{% else %}ReadWriteMany{% endif %}
         resources:
           requests:
             storage: {{ data_disk_storage }}

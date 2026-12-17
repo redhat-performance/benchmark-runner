@@ -31,9 +31,12 @@ class WinfioVM(BootstormVM):
         return f'{self._workload_name}-{self._trunc_uuid}'
 
     def _get_vm_yaml(self, vm_num: str) -> str:
+        base_name = self._name
+        while base_name.endswith(('_scale', '_lvms')):
+            base_name = base_name.rsplit('_', 1)[0]
         if self._scale:
-            return os.path.join(self._run_artifacts_path, f'{self._name}_{vm_num}.yaml')
-        return os.path.join(self._run_artifacts_path, f'{self._name}.yaml')
+            return os.path.join(self._run_artifacts_path, f'{base_name}_{vm_num}.yaml')
+        return os.path.join(self._run_artifacts_path, f'{base_name}.yaml')
 
     @logger_time_stamp
     def _wait_for_snapshot_ready(self, snapshot_name: str, timeout: int = 600):
@@ -252,14 +255,31 @@ class WinfioVM(BootstormVM):
                                               status='complete', result=result)
             self._verify_elasticsearch_data_uploaded(index=self._es_index, uuid=self._uuid)
 
+    def _create_golden_dvs(self):
+        if self._storage_type == 'lvms':
+            logger.info('LVMS: each VM imports its own root disk, skipping the golden DataVolume')
+            return
+        self._oc.create_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
+        self._oc.wait_for_dv_status(status='Succeeded')
+
+    def _delete_golden_dvs(self):
+        if self._storage_type == 'lvms':
+            return
+        self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
+
     def run(self):
         try:
+            if 'lvms' in self._workload:
+                self.verify_lvms()
             logger.info(f'Running {self._workload} workload uuid={self._uuid} run_type={self._run_type} scale={self._scale}')
             if self._run_type in ('test_ci', 'chaos_ci', 'func_ci'):
                 self._es_index = f"fio-{self._run_type.replace('_', '-')}-results"
             else:
                 self._es_index = 'fio-results'
-            self._name = self._workload
+            _base_workload = self._workload
+            if _base_workload.endswith('_lvms'):
+                _base_workload = _base_workload[:-5]
+            self._name = _base_workload
             self._workload_name = self._workload.replace('_', '-')
             self._vm_name = f'{self._workload_name}-{self._trunc_uuid}'
             self._kind = 'vm'
@@ -267,8 +287,7 @@ class WinfioVM(BootstormVM):
 
             self._oc.create_async(yaml=os.path.join(self._run_artifacts_path, 'namespace.yaml'))
 
-            self._oc.create_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
-            self._oc.wait_for_dv_status(status='Succeeded')
+            self._create_golden_dvs()
 
             # create snapshot if using ODF
             if self._odf_pvc:
@@ -298,7 +317,7 @@ class WinfioVM(BootstormVM):
                 # delete snapshot if using ODF
                 if self._odf_pvc:
                     self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'winfio_snapshot.yaml'))
-                self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
+                self._delete_golden_dvs()
                 self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'namespace.yaml'))
         except ElasticSearchDataNotUploaded as err:
             raise err

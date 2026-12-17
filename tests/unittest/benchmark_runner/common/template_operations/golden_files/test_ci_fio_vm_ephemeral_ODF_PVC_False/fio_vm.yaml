@@ -43,6 +43,7 @@ metadata:
     benchmark-runner-workload: fio
 spec:
   running: true
+  evictionStrategy: LiveMigrate
   template:
     metadata:
       labels:
