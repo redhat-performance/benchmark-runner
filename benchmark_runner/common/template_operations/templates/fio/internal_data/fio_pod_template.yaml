@@ -147,7 +147,7 @@ spec:
         - name: WORKLOAD_METHOD
           value: "{{ WORKLOAD_METHOD }}"
       command: ["/bin/bash"]
-      args: ["-c", "dnf install -y fio >/dev/null 2>&1 && $WORKLOAD_METHOD"]
+      args: ["-c", "dnf install -y fio >/dev/null 2>&1 && $WORKLOAD_METHOD; sleep 60"]
   restartPolicy: "Never"
   {%- if odf_pvc == True %}
   volumes:
