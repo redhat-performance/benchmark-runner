@@ -4,6 +4,8 @@ import json
 import math
 import os
 import re
+import shutil
+import tarfile
 import time
 from multiprocessing import Process
 
@@ -83,6 +85,59 @@ class FioVM(WorkloadsOperations):
         os.remove(summary_file)
         return result_list
 
+    @logger_time_stamp
+    def _collect_raw_fio_results(self, vm_name: str = ''):
+        """
+        Package the raw per-job FIO JSON files (results/<bs>_<op>.json) on the VM and copy them
+        into the run artifacts, so they are included in the uploaded tar.gz.
+        Mirrors winfio_vm._collect_raw_fio_results for Linux path /workload/.
+        """
+        vm_name = vm_name or self.__vm_name
+        remote_tar = '/tmp/raw_fio_results.tar.gz'
+        local_tar = os.path.join(self._run_artifacts_path, f'{vm_name}-raw_fio_results.tar.gz')
+        # Create tar on VM excluding fio_summary.json; succeeds only if raw files exist
+        tar_cmd = (
+            f"bash -c 'ls /workload/*.json 2>/dev/null | grep -v fio_summary.json > /tmp/raw_list.txt; "
+            f"if [ ! -s /tmp/raw_list.txt ]; then echo no-raw-files: $(ls -lh /workload/*.json 2>&1 | head -5); "
+            f"else tar -czf {remote_tar} -C /workload $(cat /tmp/raw_list.txt | xargs -n1 basename | tr \"\\n\" \" \") 2>&1 && echo zipped: $(wc -l < /tmp/raw_list.txt) files || echo tar-failed; fi'"
+        )
+        try:
+            output = self._virtctl.virtctl_ssh(vm_name=vm_name, command=tar_cmd,
+                                               namespace=self.__namespace, key_path=self._ssh_key_path,
+                                               username=self.__username, timeout=60)
+            if not output or 'zipped' not in output:
+                logger.warning(f'No raw FIO JSON files to collect on VM {vm_name}: {output}')
+                return
+            logger.info(f'Raw tar output on VM {vm_name}: {output.strip()}')
+            if not self._virtctl._scp_file(vm_name=vm_name, remote_path=remote_tar, local_path=local_tar,
+                                           namespace=self.__namespace, key_path=self._ssh_key_path,
+                                           username=self.__username):
+                logger.warning(f'Failed to SCP raw FIO results from VM {vm_name}')
+                return
+            raw_dir = os.path.join(self._run_artifacts_path, 'raw_fio_results', vm_name)
+            os.makedirs(raw_dir, exist_ok=True)
+            with tarfile.open(local_tar, 'r:gz') as archive:
+                members = archive.getmembers()
+                logger.info(f'Tar members on VM {vm_name}: {[m.name for m in members]}')
+                for member in members:
+                    if member.name.endswith('.json') and 'fio_summary.json' not in member.name:
+                        filename = os.path.basename(member.name)
+                        if filename.startswith('._'):
+                            continue
+                        try:
+                            src = archive.extractfile(member)
+                            if src is None:
+                                continue
+                            with src, open(os.path.join(raw_dir, filename), 'wb') as dst:
+                                shutil.copyfileobj(src, dst)
+                        except Exception as e:
+                            logger.warning(f'Failed to extract {member.name} from {vm_name}: {e}')
+                            continue
+            os.remove(local_tar)
+            logger.info(f'Raw FIO results saved to {raw_dir} ({len(os.listdir(raw_dir))} files)')
+        except Exception as err:
+            logger.warning(f'Failed to collect raw FIO results from VM {vm_name}: {err}')
+
     def save_error_logs(self):
         if self._es_host:
             self.__data_dict['run_artifacts_url'] = os.path.join(self._run_artifacts_url,
@@ -107,6 +162,7 @@ class FioVM(WorkloadsOperations):
                 vm_name=scale_vm_name, remote_dir='/workload/',
                 expected_count=expected_count, file_type='fio_summary.json', namespace=self.__namespace, key_path=self._ssh_key_path, username=self.__username)
             self._scp_and_parse_json_results(vm_name=scale_vm_name)
+            self._collect_raw_fio_results(vm_name=scale_vm_name)
             self._oc.delete_vm_sync(
                 yaml=os.path.join(f'{self._run_artifacts_path}', f'{self.__name}_{vm_num}.yaml'),
                 vm_name=scale_vm_name)
@@ -145,6 +201,7 @@ class FioVM(WorkloadsOperations):
                 expected_count=expected_count, file_type='fio_summary.json', namespace=self.__namespace, key_path=self._ssh_key_path, username=self.__username)
                 self.__status = 'complete' if self.__status else 'failed'
                 result_list = self._scp_and_parse_json_results()
+                self._collect_raw_fio_results(vm_name=self.__vm_name)
                 if self._enable_prometheus_snapshot:
                     self._prometheus_metrics_operation.finalize_prometheus()
                     metric_results = self._prometheus_metrics_operation.run_prometheus_queries()

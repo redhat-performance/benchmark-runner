@@ -64,7 +64,7 @@ spec:
         - name: WORKLOAD_METHOD
           value: "/fio/fio_runner.sh"
       command: ["/bin/bash"]
-      args: ["-c", "dnf install -y fio >/dev/null 2>&1 && $WORKLOAD_METHOD"]
+      args: ["-c", "dnf install -y fio >/dev/null 2>&1 && $WORKLOAD_METHOD; sleep 60"]
   restartPolicy: "Never"
   volumes:
     - name: fio-pod-pvc-claim
