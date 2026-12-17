@@ -18,7 +18,7 @@ from benchmark_runner.main.environment_variables import environment_variables
 from benchmark_runner.common.clouds.shared.s3.s3_operations import S3Operations
 from benchmark_runner.common.prometheus.prometheus_snapshot import PrometheusSnapshot
 from benchmark_runner.common.prometheus.prometheus_snapshot_exceptions import PrometheusSnapshotError
-from benchmark_runner.common.template_operations.template_operations import TemplateOperations
+from benchmark_runner.common.template_operations.template_operations import TemplateOperations, get_windows_vm_preference
 from benchmark_runner.common.clouds.BareMetal.bare_metal_operations import BareMetalOperations
 from benchmark_runner.common.prometheus.prometheus_metrics_operations import PrometheusMetricsOperation
 from benchmark_runner.common.google_drive.google_drive_operations import GoogleDriveOperations
@@ -135,6 +135,8 @@ class WorkloadsOperations:
         if self._windows_url:
             file_name = os.path.basename(self._windows_url)
             self._windows_os = os.path.splitext(file_name)[0]
+            # the VM preference must match the guest image, so it is derived from the image name
+            self._environment_variables_dict['windows_vm_preference'] = get_windows_vm_preference(windows_os=self._windows_os)
         # google drive
         self._google_drive_path = self._environment_variables_dict.get('google_drive_path', '')
         self._google_drive_credentials_file = self._environment_variables_dict.get('google_drive_credentials_file', '')
