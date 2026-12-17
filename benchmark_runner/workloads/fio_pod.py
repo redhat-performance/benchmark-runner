@@ -27,6 +27,16 @@ class FioPod(WorkloadsOperations):
         self.__data_dict = {}
         self.__namespace = self._environment_variables_dict.get('namespace', 'benchmark-runner')
 
+    def _get_pod_yaml(self, pod_num: str = '') -> str:
+        base_name = self.__name
+        while base_name.endswith(('_scale', '_lvms')):
+            base_name = base_name.rsplit('_', 1)[0]
+        if pod_num:
+            return os.path.join(self._run_artifacts_path, f'{base_name}_{pod_num}.yaml')
+        if self._scale:
+            return os.path.join(self._run_artifacts_path, f'{base_name}_0.yaml')
+        return os.path.join(self._run_artifacts_path, f'{base_name}.yaml')
+
     FIO_RESULTS_START = '@@~@@FIO-RESULTS-START@@~@@'
     FIO_RESULTS_END = '@@~@@FIO-RESULTS-END@@~@@'
 
@@ -211,7 +221,7 @@ spec:
 
     def __create_pod_scale(self, pod_num: str):
         try:
-            self._oc.create_async(yaml=os.path.join(f'{self._run_artifacts_path}', f'{self.__name}_{pod_num}.yaml'))
+            self._oc.create_async(yaml=self._get_pod_yaml(pod_num))
             self._oc.wait_for_pod_create(pod_name=f'{self.__pod_name}-{pod_num}')
         except Exception as err:
             raise err
@@ -258,16 +268,20 @@ spec:
 
     def __delete_pod_scale(self, pod_num: str):
         try:
-            self._oc.delete_async(yaml=os.path.join(f'{self._run_artifacts_path}', f'{self.__name}_{pod_num}.yaml'))
+            self._oc.delete_async(yaml=self._get_pod_yaml(pod_num))
         except Exception as err:
             raise err
 
     @logger_time_stamp
     def run(self):
         try:
+            if 'lvms' in self._workload:
+                self.verify_lvms()
             if self._enable_prometheus_snapshot:
                 self._prometheus_metrics_operation.init_prometheus()
             workload = self._workload.removesuffix('_ephemeral')
+            if workload.endswith('_lvms'):
+                workload = workload[:-5]
             self.__kind = 'pod'
             self.__name = workload
             self.__workload_name = workload.replace('_', '-')
