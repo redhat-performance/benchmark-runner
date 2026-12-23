@@ -90,7 +90,7 @@ class GoldenFiles:
                         environment_variables.environment_variables_dict['storage_type'] = 'lso' if 'lso' in workload_tokens else ('lvms' if is_lvms else '')
                         environment_variables.environment_variables_dict['lso_node'] = 'pin-node-2' if 'lso' in workload_tokens else ''
                         environment_variables.environment_variables_dict['lso_disk_id'] = 'test-disk-id-0000' if 'lso' in workload_tokens else ''
-                        environment_variables.environment_variables_dict['vm_storage_class'] = 'lvms-nvme' if is_lvms else 'ocs-storagecluster-ceph-rbd-virtualization'
+                        environment_variables.environment_variables_dict['storage_class'] = 'lvms-nvme' if is_lvms else 'ocs-storagecluster-ceph-rbd-virtualization'
                         environment_variables.environment_variables_dict['lvms_node'] = 'pin-node-2' if is_lvms else ''
                         template = TemplateOperations(workload)
                         srcdir = template.get_current_run_path()

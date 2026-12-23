@@ -6,6 +6,7 @@ metadata:
 data:
   fio_runner.sh: |
     #!/bin/bash
+    set -e
     IFS=',' read -ra BS_ARRAY <<< "$BLOCK_SIZES"
     IFS=',' read -ra OP_ARRAY <<< "$IO_OPERATION"
     IFS=',' read -ra THREADS_ARRAY <<< "$IO_THREADS"
@@ -33,6 +34,7 @@ data:
             --filename=/workload/fio_testfile \
             --group_reporting \
             --output-format=json \
+            --lat_percentiles=1 \
             --output="${output_file}"
 
         echo "Completed: bs=${bs} rw=${op}"

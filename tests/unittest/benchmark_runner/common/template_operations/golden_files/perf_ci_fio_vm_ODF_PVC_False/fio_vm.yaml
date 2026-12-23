@@ -6,7 +6,7 @@ metadata:
 stringData:
   userdata: |-
     #cloud-config
-    password: centos
+    password: fedora
     chpasswd: { expire: False }
     ssh_pwauth: true
     bootcmd:
@@ -48,6 +48,7 @@ spec:
       labels:
         kubevirt-vm: fio
     spec:
+      evictionStrategy: LiveMigrate
       nodeSelector:
         kubernetes.io/hostname: pin-node-1
       domain:

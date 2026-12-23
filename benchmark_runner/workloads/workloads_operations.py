@@ -258,9 +258,9 @@ class WorkloadsOperations:
         node for a single-VM run and stores it for template rendering
         :return:
         """
-        storage_class = self._environment_variables_dict.get('vm_storage_class', '')
+        storage_class = self._environment_variables_dict.get('storage_class', '')
         if not self._oc.is_storage_class_exists(storage_class=storage_class):
-            raise LVMSNotInstalled(f'storage class {storage_class} not found, set VM_STORAGE_CLASS to the LVMS storage class')
+            raise LVMSNotInstalled(f'storage class {storage_class} not found, set STORAGE_CLASS to the LVMS storage class')
         if self._scale:
             # scale runs get a node per generated yaml from SCALE_NODES
             # all([]) is True, so an empty list must be rejected explicitly or the run

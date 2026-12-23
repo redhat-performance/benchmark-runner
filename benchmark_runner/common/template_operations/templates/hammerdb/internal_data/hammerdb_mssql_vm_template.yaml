@@ -104,7 +104,7 @@ spec:
   {%- if storage_type == 'lso' %}
   storageClassName: local-sc
   {%- else %}
-  storageClassName: {{ vm_storage_class }}
+  storageClassName: {{ storage_class }}
   {%- endif %}
   accessModes: [ "ReadWriteOnce" ]
   volumeMode: Block

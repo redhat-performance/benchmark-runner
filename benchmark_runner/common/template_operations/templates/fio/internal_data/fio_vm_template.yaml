@@ -10,7 +10,7 @@ metadata:
 stringData:
   userdata: |-
     #cloud-config
-    password: centos
+    password: fedora
     chpasswd: { expire: False }
     ssh_pwauth: true
     {%- if ssh_public_key is defined and ssh_public_key %}
@@ -39,7 +39,7 @@ stringData:
       - podman run --rm -e BLOCK_SIZES="$BLOCK_SIZES" -e IO_OPERATION="$IO_OPERATION" -e IO_THREADS="$IO_THREADS" -e IO_DEPTH="$IO_DEPTH" -e DURATION="$DURATION" -e PAUSE="$PAUSE" -e DIRECT="$DIRECT" -e IOENGINE="$IOENGINE" -e SIZE="$SIZE" -e LOGS_DIR="$LOGS_DIR" -v "/workload":"/workload" -v "/fio":"/fio" --privileged {{ fedora }} bash -c "dnf install -y fio >/dev/null 2>&1 && $WORKLOAD_METHOD"
       - echo @@~@@END-WORKLOAD@@~@@
 ---
-{%- if odf_pvc == True %}
+{%- if odf_pvc == True or storage_type == 'lvms' %}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -49,9 +49,13 @@ metadata:
   name: fio-pvc-claim
   {%- endif %}
   namespace: {{ namespace }}
+  {%- if storage_type == 'lvms' %}
+  annotations:
+    volume.kubernetes.io/selected-node: {{ scale_node if scale_node else lvms_node }}
+  {%- endif %}
 spec:
-  storageClassName: {{ vm_storage_class }}
-  accessModes: [ "ReadWriteOnce" ]
+  storageClassName: {{ storage_class }}
+  accessModes: [ "{% if storage_type == 'lvms' %}ReadWriteOnce{% else %}ReadWriteOnce{% endif %}" ]
   volumeMode: Block
   resources:
     requests:
@@ -84,7 +88,18 @@ spec:
       labels:
         kubevirt-vm: fio
     spec:
-      {%- if pin_node1 or scale_node %}
+      evictionStrategy: {% if storage_type == 'lvms' %}None{% else %}LiveMigrate{% endif %}
+      {%- if storage_type == 'lvms' %}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - "{{ scale_node if scale_node else lvms_node }}"
+      {%- elif pin_node1 or scale_node %}
       nodeSelector:
         {% if scale -%}
         kubernetes.io/hostname: {{ scale_node }}
@@ -123,7 +138,7 @@ spec:
             memory: {{ limits_memory }}
       terminationGracePeriodSeconds: 180
       volumes:
-{%- if odf_pvc == True %}
+{%- if odf_pvc == True or storage_type == 'lvms' %}
         - name: data-volume
           persistentVolumeClaim:
             {% if scale -%}

@@ -92,7 +92,7 @@ class EnvironmentVariables:
         # K8s secret name with accessKeyId + secretKey for S3 auth (must exist in benchmark-runner namespace)
         self._environment_variables_dict['cdi_source_s3_cred'] = EnvironmentVariables.get_env('CDI_SOURCE_S3_CRED', '')
         # Storage class for all VM workloads PVCs (override for clusters with different ODF config)
-        self._environment_variables_dict['vm_storage_class'] = EnvironmentVariables.get_env('VM_STORAGE_CLASS', 'ocs-storagecluster-ceph-rbd-virtualization')
+        self._environment_variables_dict['storage_class'] = EnvironmentVariables.get_env('STORAGE_CLASS', 'ocs-storagecluster-ceph-rbd-virtualization')
         # LVMS: node that holds the golden DataVolume for a single-VM run.
         # Scale runs derive the node per VM from SCALE_NODES; single-VM runs fall back to
         # PIN_NODE1 and then to the first worker node (auto-selected), so this is optional.
@@ -135,7 +135,9 @@ class EnvironmentVariables:
                                                          'vdbench_pod_ephemeral', 'vdbench_vm_ephemeral',
                                                          'fio_pod', 'fio_vm',
                                                          'fio_pod_ephemeral', 'fio_vm_ephemeral',
-                                                         'clusterbuster', 'bootstorm_vm', 'windows_vm', 'winmssql_vm', 'winfio_vm', 'winstress_vm', 'linstress_vm',
+                                                         'fio_vm_lvms', 'fio_vm_lvms_scale',
+                                                         'fio_pod_lvms', 'fio_pod_lvms_scale',
+                                                         'clusterbuster', 'bootstorm_vm', 'windows_vm', 'winmssql_vm', 'winfio_vm', 'winfio_vm_lvms', 'winfio_vm_lvms_scale', 'winstress_vm', 'linstress_vm',
                                                          'krknhub']
         # Workloads namespaces
         self._environment_variables_dict['workload_namespaces'] = {
@@ -186,7 +188,7 @@ class EnvironmentVariables:
         # Ceph version required for disk cleanup, using default 19
         self._environment_variables_dict['ceph_version'] = EnvironmentVariables.get_env('CEPH_VERSION', '19')
         # Workloads that required ODF
-        self._environment_variables_dict['workloads_odf_pvc'] = ['vdbench', 'hammerdb', 'fio']
+        self._environment_variables_dict['workloads_odf_pvc'] = ['vdbench', 'hammerdb', 'fio', 'winfio']
         # This parameter get from Test_CI.yml file
         self._environment_variables_dict['build_version'] = EnvironmentVariables.get_env('BUILD_VERSION', '1.0.0')
         # collect system metrics True/False
@@ -442,6 +444,10 @@ class EnvironmentVariables:
                 env['storage_type'] = 'odf'
             else:
                 env['storage_type'] = 'ephemeral'
+                env['odf_pvc'] = False
+        elif base_workload in env.get('workloads_odf_pvc', []):
+            env['storage_type'] = 'odf' if env['odf_pvc'] else 'ephemeral'
+            if not env['odf_pvc']:
                 env['odf_pvc'] = False
         elif not env['odf_pvc']:
             env['storage_type'] = 'ephemeral'

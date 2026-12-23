@@ -54,7 +54,7 @@ metadata:
   {%- endif %}
   namespace: {{ namespace }}
 spec:
-  storageClassName: {{ vm_storage_class }}
+  storageClassName: {{ storage_class }}
   accessModes: [ "ReadWriteOnce" ]
   volumeMode: Block
   resources:

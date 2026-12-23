@@ -132,7 +132,7 @@ spec:
           requests:
             storage: {{ storage }}
         volumeMode: Block
-        storageClassName: {{ vm_storage_class }}
+        storageClassName: {{ storage_class }}
       source:
         {%- if odf_pvc %}
         snapshot:
