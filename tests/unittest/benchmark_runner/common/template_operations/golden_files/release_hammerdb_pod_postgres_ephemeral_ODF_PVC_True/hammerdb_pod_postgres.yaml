@@ -5,7 +5,7 @@ metadata:
     name: postgres-persistent-storage
     namespace: benchmark-runner
 spec:
-    storageClassName: ocs-storagecluster-ceph-rbd
+    storageClassName: ocs-storagecluster-ceph-rbd-virtualization
     accessModes: [ "ReadWriteOnce" ]
     volumeMode: Filesystem
     resources:
