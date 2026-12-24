@@ -45,6 +45,25 @@ spec:
   resources:
     requests:
       storage: {{ storage }}
+{%- elif storage_type == 'lvms' %}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  {% if scale -%}
+  name: fio-pod-pvc-claim-{{ scale }}
+  {%- else -%}
+  name: fio-pod-pvc-claim
+  {%- endif %}
+  namespace: {{ namespace }}
+  annotations:
+    volume.kubernetes.io/selected-node: {{ scale_node if scale_node else lvms_node }}
+spec:
+  storageClassName: {{ storage_class }}
+  accessModes: [ "ReadWriteOnce" ]
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: {{ storage }}
 {%- endif %}
 ---
 apiVersion: v1
@@ -77,7 +96,9 @@ spec:
         name: fio-runner-script
         defaultMode: 0755
   {%- endif %}
-  {%- if pin_node1 or scale_node %}
+  {%- if storage_type == 'lvms' %}
+  nodeName: {{ scale_node if scale_node else lvms_node }}
+  {%- elif pin_node1 or scale_node %}
   nodeSelector:
     {% if scale -%}
     kubernetes.io/hostname: {{ scale_node }}
@@ -106,7 +127,7 @@ spec:
         - name: fio-runner-script
           mountPath: /fio
       {%- endif %}
-      {%- if odf_pvc == True %}
+      {%- if odf_pvc == True or storage_type == 'lvms' %}
       volumeMounts:
         {% if scale -%}
         - name: fio-pod-pvc-claim-{{ scale }}
@@ -149,7 +170,7 @@ spec:
       command: ["/bin/bash"]
       args: ["-c", "dnf install -y fio >/dev/null 2>&1 && $WORKLOAD_METHOD; sleep 60"]
   restartPolicy: "Never"
-  {%- if odf_pvc == True %}
+  {%- if odf_pvc == True or storage_type == 'lvms' %}
   volumes:
     {% if scale -%}
     - name: fio-pod-pvc-claim-{{ scale }}

@@ -26,14 +26,21 @@ class WinfioVM(BootstormVM):
         self.__remote_dir = 'C:/tools/fio'
 
     def _get_vm_name(self, vm_num: str) -> str:
+        # Strip _lvms/_scale suffixes for VM name (template uses kind, e.g. winfio-vm-)
+        base_workload_name = self._workload_name
+        while base_workload_name.endswith(('-lvms', '-scale')):
+            base_workload_name = base_workload_name.rsplit('-', 1)[0]
         if self._scale:
-            return f'{self._workload_name}-{self._trunc_uuid}-{vm_num}'
-        return f'{self._workload_name}-{self._trunc_uuid}'
+            return f'{base_workload_name}-{self._trunc_uuid}-{vm_num}'
+        return f'{base_workload_name}-{self._trunc_uuid}'
 
     def _get_vm_yaml(self, vm_num: str) -> str:
+        base_name = self._name
+        while base_name.endswith(('_scale', '_lvms')):
+            base_name = base_name.rsplit('_', 1)[0]
         if self._scale:
-            return os.path.join(self._run_artifacts_path, f'{self._name}_{vm_num}.yaml')
-        return os.path.join(self._run_artifacts_path, f'{self._name}.yaml')
+            return os.path.join(self._run_artifacts_path, f'{base_name}_{vm_num}.yaml')
+        return os.path.join(self._run_artifacts_path, f'{base_name}.yaml')
 
     @logger_time_stamp
     def _wait_for_snapshot_ready(self, snapshot_name: str, timeout: int = 600):
@@ -73,9 +80,30 @@ class WinfioVM(BootstormVM):
             time.sleep(5)
         raise RuntimeError(f'Failed to SCP {script} to VM {vm_name} after {self.SCP_RETRIES} attempts')
 
+    def _wait_for_dv(self, dv_name: str, status: str = 'Succeeded', timeout: int = 600):
+        logger.info(f'Waiting for DV {dv_name} to be {status} (LVMS per-VM import)')
+        deadline = time.monotonic() + timeout if timeout > 0 else None
+        while True:
+            try:
+                phase = self._oc.run(f'{self._oc._cli} get dv {dv_name} -n {self.__namespace} -o jsonpath="{{.status.phase}}" 2>&1').strip()
+                if phase == status:
+                    logger.info(f'DV {dv_name} is {status}')
+                    return True
+            except Exception:
+                pass
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            time.sleep(5)
+        raise TimeoutError(f'DV {dv_name} not {status} within {timeout}s')
+
     def _create_vm(self, vm_num: str):
         try:
             self._oc.create_async(yaml=self._get_vm_yaml(vm_num))
+            if self._storage_type == 'lvms':
+                # LVMS root/data DVs are inside dataVolumeTemplates and must be Succeeded before VM Stopped
+                suffix = f'-{vm_num}' if self._scale else ''
+                self._wait_for_dv(dv_name=f'winfio-vm-root-disk-{self._trunc_uuid}{suffix}', status='Succeeded', timeout=self._timeout)
+                self._wait_for_dv(dv_name=f'winfio-vm-data-disk-{self._trunc_uuid}{suffix}', status='Succeeded', timeout=self._timeout)
             self._oc.wait_for_vm_status(vm_name=self._get_vm_name(vm_num), status=VMStatus.Stopped)
         except Exception as err:
             self.save_error_logs()
@@ -252,23 +280,39 @@ class WinfioVM(BootstormVM):
                                               status='complete', result=result)
             self._verify_elasticsearch_data_uploaded(index=self._es_index, uuid=self._uuid)
 
+    def _create_golden_dvs(self):
+        if self._storage_type == 'lvms':
+            logger.info('LVMS: each VM imports its own root disk, skipping the golden DataVolume')
+            return
+        self._oc.create_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
+        self._oc.wait_for_dv_status(status='Succeeded')
+
+    def _delete_golden_dvs(self):
+        if self._storage_type == 'lvms':
+            return
+        self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
+
     def run(self):
         try:
+            if 'lvms' in self._workload:
+                self.verify_lvms()
             logger.info(f'Running {self._workload} workload uuid={self._uuid} run_type={self._run_type} scale={self._scale}')
             if self._run_type in ('test_ci', 'chaos_ci', 'func_ci'):
                 self._es_index = f"fio-{self._run_type.replace('_', '-')}-results"
             else:
                 self._es_index = 'fio-results'
-            self._name = self._workload
-            self._workload_name = self._workload.replace('_', '-')
+            _base_workload = self._workload
+            while _base_workload.endswith(('_lvms', '_scale')):
+                _base_workload = _base_workload.rsplit('_', 1)[0]
+            self._name = _base_workload
+            self._workload_name = _base_workload.replace('_', '-')
             self._vm_name = f'{self._workload_name}-{self._trunc_uuid}'
             self._kind = 'vm'
             self._environment_variables_dict['kind'] = 'vm'
 
             self._oc.create_async(yaml=os.path.join(self._run_artifacts_path, 'namespace.yaml'))
 
-            self._oc.create_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
-            self._oc.wait_for_dv_status(status='Succeeded')
+            self._create_golden_dvs()
 
             # create snapshot if using ODF
             if self._odf_pvc:
@@ -298,7 +342,7 @@ class WinfioVM(BootstormVM):
                 # delete snapshot if using ODF
                 if self._odf_pvc:
                     self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'winfio_snapshot.yaml'))
-                self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'windows_dv.yaml'))
+                self._delete_golden_dvs()
                 self._oc.delete_async(yaml=os.path.join(self._run_artifacts_path, 'namespace.yaml'))
         except ElasticSearchDataNotUploaded as err:
             raise err

@@ -10,7 +10,7 @@ from benchmark_runner.common.ssh.ssh_exceptions import SSHSubprocessError
 def _workloads_operations(scale_node_list, storage_class='lvms-nvme'):
     """Build a WorkloadsOperations instance without its heavy constructor"""
     operations = object.__new__(WorkloadsOperations)
-    operations._environment_variables_dict = {'vm_storage_class': storage_class}
+    operations._environment_variables_dict = {'storage_class': storage_class}
 
     class _OC:
         def is_storage_class_exists(self, storage_class):
