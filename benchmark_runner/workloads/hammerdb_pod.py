@@ -27,10 +27,13 @@ class HammerdbPod(WorkloadsOperations):
             return f'{self.__workload_name}-{self._trunc_uuid}-{pod_num}'
         return f'{self.__workload_name}-{self._trunc_uuid}'
 
-    def _get_pod_yaml(self, pod_num: str) -> str:
+    def _get_pod_yaml(self, pod_num: str = '') -> str:
+        base_name = self.__name
+        while base_name.endswith(('_scale', '_lvms')):
+            base_name = base_name.rsplit('_', 1)[0]
         if self._scale:
-            return os.path.join(self._run_artifacts_path, f'{self.__name}_{pod_num}.yaml')
-        return os.path.join(self._run_artifacts_path, f'{self.__name}.yaml')
+            return os.path.join(self._run_artifacts_path, f'{base_name}_{pod_num}.yaml')
+        return os.path.join(self._run_artifacts_path, f'{base_name}.yaml')
 
     def _create_pod(self, pod_num: str):
         """Phase 1: Create pod (includes DB Deployment) and wait for completion."""
@@ -135,6 +138,8 @@ class HammerdbPod(WorkloadsOperations):
         Run HammerDB pod workload. Same flow for 1 pod and N pods.
         """
         try:
+            if 'lvms' in self._workload:
+                self.verify_lvms()
             if self._enable_prometheus_snapshot:
                 self._prometheus_metrics_operation.init_prometheus()
 

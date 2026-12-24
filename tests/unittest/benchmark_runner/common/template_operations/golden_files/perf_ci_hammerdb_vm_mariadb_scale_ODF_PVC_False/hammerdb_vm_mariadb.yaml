@@ -107,6 +107,7 @@ spec:
       labels:
         kubevirt-vm: hammerdb-mariadb
     spec:
+      evictionStrategy: None
       nodeSelector:
         kubernetes.io/hostname: "pin-node-2"
       domain:
