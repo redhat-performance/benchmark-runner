@@ -5145,7 +5145,7 @@
                "pluginVersion": "v10.0.0",
                "targets": [
                   {
-                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : 1 {{term kind.keyword}}",
+                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : 1 {{term kind.keyword}} : {{term storage_type.keyword}}",
                      "bucketAggs": [
                         {
                            "field": "block_size.keyword",
@@ -5164,6 +5164,17 @@
                            "settings": {
                               "min_doc_count": "1",
                               "order": "asc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "storage_type.keyword",
+                           "id": "6",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
                               "orderBy": "_term",
                               "size": "10"
                            },
@@ -5234,6 +5245,17 @@
                            "settings": {
                               "min_doc_count": "1",
                               "order": "asc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "storage_type.keyword",
+                           "id": "6",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
                               "orderBy": "_term",
                               "size": "10"
                            },
@@ -5369,7 +5391,7 @@
                "pluginVersion": "v10.0.0",
                "targets": [
                   {
-                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : 1 {{term kind.keyword}}",
+                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : 1 {{term kind.keyword}} : {{term storage_type.keyword}}",
                      "bucketAggs": [
                         {
                            "field": "block_size.keyword",
@@ -5388,6 +5410,17 @@
                            "settings": {
                               "min_doc_count": "1",
                               "order": "asc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "storage_type.keyword",
+                           "id": "6",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
                               "orderBy": "_term",
                               "size": "10"
                            },
@@ -5458,6 +5491,17 @@
                            "settings": {
                               "min_doc_count": "1",
                               "order": "asc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "storage_type.keyword",
+                           "id": "6",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
                               "orderBy": "_term",
                               "size": "10"
                            },
