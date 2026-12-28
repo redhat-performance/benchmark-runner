@@ -2843,7 +2843,7 @@
                "placement": "bottom"
             },
             "mergeValues": true,
-            "rowHeight": 0.84999999999999998,
+            "rowHeight": 0.85,
             "showValue": "always",
             "tooltip": {
                "mode": "single"
@@ -2949,7 +2949,7 @@
                   {
                      "field": "odf_disk_count",
                      "id": "1",
-                     "settings": { },
+                     "settings": {},
                      "type": "max"
                   }
                ],
@@ -2974,7 +2974,7 @@
                   {
                      "field": "status#",
                      "id": "1",
-                     "settings": { },
+                     "settings": {},
                      "type": "max"
                   }
                ],
@@ -3008,7 +3008,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3035,7 +3035,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 38,
@@ -3059,7 +3059,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3144,7 +3144,7 @@
                            "type": "max"
                         }
                      ],
-                     "query": "_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version",
+                     "query": "_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type",
                      "refId": "A",
                      "timeField": "timestamp"
                   }
@@ -3164,7 +3164,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3191,7 +3191,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 13,
@@ -3215,7 +3215,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3275,7 +3275,7 @@
                            "type": "max"
                         }
                      ],
-                     "query": "_exists_:tpm AND db_type:$db_type AND kind:vm AND ocp_version:$ocp_version",
+                     "query": "_exists_:tpm AND db_type:$db_type AND kind:vm AND ocp_version:$ocp_version AND storage_type:$storage_type",
                      "refId": "A",
                      "timeField": "timestamp"
                   }
@@ -3309,7 +3309,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3336,7 +3336,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 38,
@@ -3353,7 +3353,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3427,7 +3427,7 @@
                            "type": "avg"
                         }
                      ],
-                     "query": "_exists_:scale AND _exists_:vm_name_num AND _exists_:tpm AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version",
+                     "query": "_exists_:scale AND _exists_:vm_name_num AND _exists_:tpm AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type",
                      "refId": "A",
                      "timeField": "timestamp"
                   }
@@ -3462,7 +3462,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -3489,7 +3489,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 15,
@@ -3513,7 +3513,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3577,7 +3577,7 @@
                         {
                            "field": "norm_ltcy",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "avg"
                         }
                      ],
@@ -3601,7 +3601,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3628,7 +3628,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 15,
@@ -3651,7 +3651,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3737,7 +3737,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3764,7 +3764,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 6,
@@ -3787,7 +3787,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3863,7 +3863,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 0,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3890,7 +3890,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 10,
@@ -3907,7 +3907,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3945,7 +3945,7 @@
                         {
                            "field": "cpu_events_avg",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "avg"
                         }
                      ],
@@ -3970,7 +3970,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 2,
-                     "mappings": [ ],
+                     "mappings": [],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -3997,7 +3997,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 10,
@@ -4014,7 +4014,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4052,7 +4052,7 @@
                         {
                            "field": "cpu_latency_95th",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "avg"
                         }
                      ],
@@ -4077,7 +4077,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 0,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -4104,7 +4104,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 10,
@@ -4121,7 +4121,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4159,7 +4159,7 @@
                         {
                            "field": "memory_throughput_mib",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "avg"
                         }
                      ],
@@ -4184,7 +4184,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 2,
-                     "mappings": [ ],
+                     "mappings": [],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -4211,7 +4211,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 10,
@@ -4228,7 +4228,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4266,7 +4266,7 @@
                         {
                            "field": "memory_latency_95th",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "avg"
                         }
                      ],
@@ -4303,7 +4303,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -4330,7 +4330,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 48,
@@ -4358,7 +4358,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4501,7 +4501,7 @@
                         },
                         {
                            "field": "scale",
-                           "id": "6",
+                           "id": "8",
                            "settings": {
                               "min_doc_count": "1",
                               "order": "desc",
@@ -4576,7 +4576,7 @@
                         {
                            "field": "total_CPU",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "max"
                         }
                      ],
@@ -4601,7 +4601,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -4628,7 +4628,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 50,
@@ -4656,7 +4656,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4753,7 +4753,7 @@
                         {
                            "field": "total_CPU",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "max"
                         }
                      ],
@@ -4799,7 +4799,7 @@
                         },
                         {
                            "field": "scale",
-                           "id": "6",
+                           "id": "8",
                            "settings": {
                               "min_doc_count": "1",
                               "order": "desc",
@@ -4874,7 +4874,7 @@
                         {
                            "field": "total_CPU",
                            "id": "1",
-                           "settings": { },
+                           "settings": {},
                            "type": "max"
                         }
                      ],
@@ -4899,7 +4899,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -4926,7 +4926,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 10,
@@ -4954,7 +4954,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5100,7 +5100,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -5127,7 +5127,7 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 36,
@@ -5144,7 +5144,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5229,12 +5229,229 @@
                            "type": "avg"
                         }
                      ],
-                     "query": "!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version",
+                     "query": "!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type",
                      "refId": "A",
                      "timeField": "timestamp"
+                  }
+               ],
+               "title": "FIO (IOPS)",
+               "type": "state-timeline"
+            },
+            {
+               "datasource": "Elasticsearch-fio-results",
+               "description": "Lower is better",
+               "fieldConfig": {
+                  "defaults": {
+                     "color": {
+                        "mode": "thresholds"
+                     },
+                     "custom": {
+                        "fillOpacity": 70,
+                        "lineWidth": 0
+                     },
+                     "decimals": 1,
+                     "mappings": [],
+                     "max": -1,
+                     "thresholds": {
+                        "mode": "percentage",
+                        "steps": [
+                           {
+                              "color": "dark-blue"
+                           },
+                           {
+                              "color": "dark-green",
+                              "value": 1
+                           },
+                           {
+                              "color": "super-light-green",
+                              "value": 10
+                           },
+                           {
+                              "color": "semi-dark-orange",
+                              "value": 50
+                           },
+                           {
+                              "color": "dark-red",
+                              "value": 80
+                           }
+                        ]
+                     }
                   },
+                  "overrides": []
+               },
+               "gridPos": {
+                  "h": 36,
+                  "w": 24,
+                  "x": 0,
+                  "y": 52
+               },
+               "id": 24,
+               "interval": "1d",
+               "options": {
+                  "alignValue": "center",
+                  "legend": {
+                     "displayMode": "list",
+                     "placement": "bottom"
+                  },
+                  "mergeValues": false,
+                  "rowHeight": 0.9,
+                  "showValue": "always",
+                  "tooltip": {
+                     "mode": "single"
+                  }
+               },
+               "pluginVersion": "v10.0.0",
+               "targets": [
                   {
-                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s",
+                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : 1 {{term kind.keyword}} : {{term storage_type.keyword}}",
+                     "bucketAggs": [
+                        {
+                           "field": "block_size.keyword",
+                           "id": "2",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "asc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "io_operation.keyword",
+                           "id": "3",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "asc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "storage_type.keyword",
+                           "id": "6",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "kind.keyword",
+                           "id": "4",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "vm_os_version.keyword",
+                           "id": "7",
+                           "settings": {
+                              "min_doc_count": "1",
+                              "order": "desc",
+                              "orderBy": "_term",
+                              "size": "10"
+                           },
+                           "type": "terms"
+                        },
+                        {
+                           "field": "timestamp",
+                           "id": "5",
+                           "settings": {
+                              "interval": "auto",
+                              "min_doc_count": "0",
+                              "timeZone": "utc",
+                              "trimEdges": "0"
+                           },
+                           "type": "date_histogram"
+                        }
+                     ],
+                     "metrics": [
+                        {
+                           "field": "lat_avg_usec",
+                           "id": "1",
+                           "type": "avg"
+                        }
+                     ],
+                     "query": "!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type",
+                     "refId": "A",
+                     "timeField": "timestamp"
+                  }
+               ],
+               "title": "FIO Latency (usec)",
+               "type": "state-timeline"
+            },
+            {
+               "datasource": "Elasticsearch-fio-results",
+               "fieldConfig": {
+                  "defaults": {
+                     "color": {
+                        "mode": "thresholds"
+                     },
+                     "custom": {
+                        "fillOpacity": 70,
+                        "lineWidth": 0
+                     },
+                     "mappings": [],
+                     "min": 0,
+                     "thresholds": {
+                        "mode": "percentage",
+                        "steps": [
+                           {
+                              "color": "dark-red"
+                           },
+                           {
+                              "color": "semi-dark-orange",
+                              "value": 50
+                           },
+                           {
+                              "color": "light-green",
+                              "value": 80
+                           },
+                           {
+                              "color": "dark-green",
+                              "value": 90
+                           },
+                           {
+                              "color": "dark-blue",
+                              "value": 100
+                           }
+                        ]
+                     }
+                  },
+                  "overrides": []
+               },
+               "gridPos": {
+                  "h": 36,
+                  "w": 24,
+                  "x": 0,
+                  "y": 88
+               },
+               "id": 25,
+               "interval": "1d",
+               "options": {
+                  "alignValue": "center",
+                  "legend": {
+                     "displayMode": "list",
+                     "placement": "bottom"
+                  },
+                  "mergeValues": false,
+                  "rowHeight": 0.9,
+                  "showValue": "always",
+                  "tooltip": {
+                     "mode": "single"
+                  }
+               },
+               "pluginVersion": "v10.0.0",
+               "targets": [
+                  {
+                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s : {{term storage_type.keyword}}",
                      "bucketAggs": [
                         {
                            "field": "block_size.keyword",
@@ -5282,7 +5499,7 @@
                         },
                         {
                            "field": "scale",
-                           "id": "6",
+                           "id": "8",
                            "settings": {
                               "min_doc_count": "1",
                               "order": "desc",
@@ -5325,12 +5542,12 @@
                            "type": "avg"
                         }
                      ],
-                     "query": "scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version",
-                     "refId": "B",
+                     "query": "scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type",
+                     "refId": "A",
                      "timeField": "timestamp"
                   }
                ],
-               "title": "FIO (IOPS)",
+               "title": "FIO IOPS (Scale)",
                "type": "state-timeline"
             },
             {
@@ -5346,7 +5563,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -5373,15 +5590,15 @@
                         ]
                      }
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 36,
                   "w": 24,
                   "x": 0,
-                  "y": 52
+                  "y": 124
                },
-               "id": 24,
+               "id": 26,
                "interval": "1d",
                "options": {
                   "alignValue": "center",
@@ -5390,7 +5607,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5399,88 +5616,7 @@
                "pluginVersion": "v10.0.0",
                "targets": [
                   {
-                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : 1 {{term kind.keyword}} : {{term storage_type.keyword}}",
-                     "bucketAggs": [
-                        {
-                           "field": "block_size.keyword",
-                           "id": "2",
-                           "settings": {
-                              "min_doc_count": "1",
-                              "order": "asc",
-                              "orderBy": "_term",
-                              "size": "10"
-                           },
-                           "type": "terms"
-                        },
-                        {
-                           "field": "io_operation.keyword",
-                           "id": "3",
-                           "settings": {
-                              "min_doc_count": "1",
-                              "order": "asc",
-                              "orderBy": "_term",
-                              "size": "10"
-                           },
-                           "type": "terms"
-                        },
-                        {
-                           "field": "storage_type.keyword",
-                           "id": "6",
-                           "settings": {
-                              "min_doc_count": "1",
-                              "order": "desc",
-                              "orderBy": "_term",
-                              "size": "10"
-                           },
-                           "type": "terms"
-                        },
-                        {
-                           "field": "kind.keyword",
-                           "id": "4",
-                           "settings": {
-                              "min_doc_count": "1",
-                              "order": "desc",
-                              "orderBy": "_term",
-                              "size": "10"
-                           },
-                           "type": "terms"
-                        },
-                        {
-                           "field": "vm_os_version.keyword",
-                           "id": "7",
-                           "settings": {
-                              "min_doc_count": "1",
-                              "order": "desc",
-                              "orderBy": "_term",
-                              "size": "10"
-                           },
-                           "type": "terms"
-                        },
-                        {
-                           "field": "timestamp",
-                           "id": "5",
-                           "settings": {
-                              "interval": "auto",
-                              "min_doc_count": "0",
-                              "timeZone": "utc",
-                              "trimEdges": "0"
-                           },
-                           "type": "date_histogram"
-                        }
-                     ],
-                     "metrics": [
-                        {
-                           "field": "lat_avg_usec",
-                           "id": "1",
-                           "type": "avg"
-                        }
-                     ],
-                     "query": "!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version",
-                     "refId": "A",
-                     "timeField": "timestamp"
-                  },
-                  {
-                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s",
+                     "alias": "{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s : {{term storage_type.keyword}}",
                      "bucketAggs": [
                         {
                            "field": "block_size.keyword",
@@ -5528,7 +5664,7 @@
                         },
                         {
                            "field": "scale",
-                           "id": "6",
+                           "id": "8",
                            "settings": {
                               "min_doc_count": "1",
                               "order": "desc",
@@ -5568,12 +5704,12 @@
                            "type": "avg"
                         }
                      ],
-                     "query": "scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version",
-                     "refId": "B",
+                     "query": "scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type",
+                     "refId": "A",
                      "timeField": "timestamp"
                   }
                ],
-               "title": "FIO Latency (usec)",
+               "title": "FIO Latency (Scale)",
                "type": "state-timeline"
             }
          ],
@@ -5588,7 +5724,7 @@
             "x": 0,
             "y": 20
          },
-         "id": 25,
+         "id": 27,
          "panels": [
             {
                "datasource": "Elasticsearch-bootstorm-results",
@@ -5642,7 +5778,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 10,
@@ -5650,7 +5786,7 @@
                   "x": 0,
                   "y": 187
                },
-               "id": 26,
+               "id": 28,
                "interval": "1d",
                "links": [
                   {
@@ -5666,7 +5802,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5842,7 +5978,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 3,
@@ -5850,7 +5986,7 @@
                   "x": 0,
                   "y": 187
                },
-               "id": 27,
+               "id": 29,
                "interval": "1d",
                "links": [
                   {
@@ -5866,7 +6002,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5953,7 +6089,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 5,
@@ -5961,7 +6097,7 @@
                   "x": 0,
                   "y": 187
                },
-               "id": 28,
+               "id": 30,
                "interval": "1d",
                "links": [
                   {
@@ -5977,7 +6113,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6076,7 +6212,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 19,
@@ -6084,7 +6220,7 @@
                   "x": 0,
                   "y": 206
                },
-               "id": 29,
+               "id": 31,
                "interval": "1d",
                "links": [
                   {
@@ -6100,7 +6236,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6320,7 +6456,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 5,
@@ -6328,7 +6464,7 @@
                   "x": 0,
                   "y": 206
                },
-               "id": 30,
+               "id": 32,
                "interval": "1d",
                "links": [
                   {
@@ -6344,7 +6480,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6442,7 +6578,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": [ ]
+                  "overrides": []
                },
                "gridPos": {
                   "h": 9,
@@ -6450,7 +6586,7 @@
                   "x": 0,
                   "y": 206
                },
-               "id": 31,
+               "id": 33,
                "interval": "1d",
                "links": [
                   {
@@ -6466,7 +6602,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.90000000000000002,
+                  "rowHeight": 0.9,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6536,13 +6672,13 @@
             "x": 0,
             "y": 21
          },
-         "id": 32,
+         "id": 34,
          "panels": [
             {
                "datasource": "Elasticsearch-hammerdb-results",
                "fieldConfig": {
                   "defaults": {
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -6670,7 +6806,7 @@
                   "x": 0,
                   "y": 22
                },
-               "id": 33,
+               "id": 35,
                "interval": "1d",
                "links": [
                   {
@@ -6690,7 +6826,7 @@
                      "show": false
                   },
                   "showHeader": true,
-                  "sortBy": [ ]
+                  "sortBy": []
                },
                "pluginVersion": "v10.0.0",
                "targets": [
@@ -6774,7 +6910,7 @@
                            "type": "max"
                         }
                      ],
-                     "query": "_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind",
+                     "query": "_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind AND storage_type:$storage_type",
                      "refId": "A",
                      "timeField": "timestamp"
                   }
@@ -6787,7 +6923,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -6915,7 +7051,7 @@
                   "x": 0,
                   "y": 50
                },
-               "id": 34,
+               "id": 36,
                "interval": "1d",
                "links": [
                   {
@@ -6935,7 +7071,7 @@
                      "show": false
                   },
                   "showHeader": true,
-                  "sortBy": [ ]
+                  "sortBy": []
                },
                "pluginVersion": "v10.0.0",
                "targets": [
@@ -7021,7 +7157,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7161,7 +7297,7 @@
                   "x": 0,
                   "y": 65
                },
-               "id": 35,
+               "id": 37,
                "interval": "1d",
                "links": [
                   {
@@ -7181,7 +7317,7 @@
                      "show": false
                   },
                   "showHeader": true,
-                  "sortBy": [ ]
+                  "sortBy": []
                },
                "pluginVersion": "v10.0.0",
                "targets": [
@@ -7242,8 +7378,8 @@
                         "excludeByName": {
                            "Average": true
                         },
-                        "indexByName": { },
-                        "renameByName": { }
+                        "indexByName": {},
+                        "renameByName": {}
                      }
                   }
                ],
@@ -7255,7 +7391,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7383,7 +7519,7 @@
                   "x": 0,
                   "y": 75
                },
-               "id": 36,
+               "id": 38,
                "interval": "1d",
                "links": [
                   {
@@ -7497,7 +7633,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7545,7 +7681,7 @@
                   "x": 0,
                   "y": 85
                },
-               "id": 37,
+               "id": 39,
                "interval": "1d",
                "links": [
                   {
@@ -7661,7 +7797,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7709,7 +7845,7 @@
                   "x": 0,
                   "y": 91
                },
-               "id": 38,
+               "id": 40,
                "links": [
                   {
                      "targetBlank": true,
@@ -7825,7 +7961,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7909,7 +8045,7 @@
                   "x": 0,
                   "y": 97
                },
-               "id": 39,
+               "id": 41,
                "links": [
                   {
                      "targetBlank": true,
@@ -7999,8 +8135,8 @@
                         "excludeByName": {
                            "Average": true
                         },
-                        "indexByName": { },
-                        "renameByName": { }
+                        "indexByName": {},
+                        "renameByName": {}
                      }
                   }
                ],
@@ -8012,7 +8148,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [ ],
+                     "mappings": [],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -8128,7 +8264,7 @@
                   "x": 0,
                   "y": 102
                },
-               "id": 40,
+               "id": 42,
                "interval": "1d",
                "links": [
                   {
@@ -8230,8 +8366,8 @@
                         "excludeByName": {
                            "Average": true
                         },
-                        "indexByName": { },
-                        "renameByName": { }
+                        "indexByName": {},
+                        "renameByName": {}
                      }
                   }
                ],
@@ -8245,7 +8381,7 @@
                   "x": 19,
                   "y": 107
                },
-               "id": 41,
+               "id": 43,
                "links": [
                   {
                      "targetBlank": true,
@@ -8293,7 +8429,7 @@
    "refresh": "",
    "schemaVersion": 34,
    "style": "dark",
-   "tags": [ ],
+   "tags": [],
    "templating": {
       "list": [
          {
@@ -8412,6 +8548,19 @@
             "regex": "",
             "sort": 1,
             "type": "query"
+         },
+         {
+            "allValue": "",
+            "datasource": "Elasticsearch-hammerdb-results",
+            "hide": 0,
+            "includeAll": true,
+            "multi": true,
+            "name": "storage_type",
+            "query": "{\"find\":\"terms\",\"field\":\"storage_type.keyword\"}",
+            "refresh": 2,
+            "regex": "",
+            "sort": 1,
+            "type": "query"
          }
       ]
    },
@@ -8419,7 +8568,7 @@
       "from": "now-45d",
       "to": "now"
    },
-   "timepicker": { },
+   "timepicker": {},
    "timezone": "",
    "title": "PerfCI-Regression-Summary",
    "uid": "T4775LKnzzmichey",

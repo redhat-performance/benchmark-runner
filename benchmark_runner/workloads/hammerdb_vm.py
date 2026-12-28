@@ -33,10 +33,13 @@ class HammerdbVm(WorkloadsOperations):
             return f'{self._workload_name}-{self._trunc_uuid}-{vm_num}'
         return f'{self._workload_name}-{self._trunc_uuid}'
 
-    def _get_vm_yaml(self, vm_num: str) -> str:
+    def _get_vm_yaml(self, vm_num: str = '') -> str:
+        base_name = self._name
+        while base_name.endswith(('_scale', '_lvms')):
+            base_name = base_name.rsplit('_', 1)[0]
         if self._scale:
-            return os.path.join(self._run_artifacts_path, f'{self._name}_{vm_num}.yaml')
-        return os.path.join(self._run_artifacts_path, f'{self._name}.yaml')
+            return os.path.join(self._run_artifacts_path, f'{base_name}_{vm_num}.yaml')
+        return os.path.join(self._run_artifacts_path, f'{base_name}.yaml')
 
     def _create_vm(self, vm_num: str):
         """Phase 1: Create VM and wait for ready."""
@@ -142,6 +145,8 @@ class HammerdbVm(WorkloadsOperations):
         Run HammerDB VM workload. Same flow for 1 VM and N VMs.
         """
         try:
+            if 'lvms' in self._workload:
+                self.verify_lvms()
             if self._enable_prometheus_snapshot:
                 self._prometheus_metrics_operation.init_prometheus()
 

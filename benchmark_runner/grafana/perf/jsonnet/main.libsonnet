@@ -146,6 +146,15 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
 
 
+  g.dashboard.variable.query.new('storage_type', '{\"find\":\"terms\",\"field\":\"storage_type.keyword\"}')
+  + elasticsearch.withDatasource('Elasticsearch-hammerdb-results')
+  + g.query.azureMonitor.withHide(0)
+  + g.dashboard.variable.query.selectionOptions.withIncludeAll(true, '')
+  + g.dashboard.variable.query.selectionOptions.withMulti(true)
+  + g.dashboard.variable.query.withRegex('')
+  + g.dashboard.variable.query.withSort(1)
+  + g.dashboard.variable.query.withRefresh(2)
+
 ])
 
 ///////////////////////////////////////////////////////
@@ -566,7 +575,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
 
               ])
-              + elasticsearch.withQuery('_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version')
+              + elasticsearch.withQuery('_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type')
               + elasticsearch.withRefId('A')
               + elasticsearch.withTimeField('timestamp')
             ]),
@@ -671,7 +680,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
 
               ])
-              + elasticsearch.withQuery('_exists_:tpm AND db_type:$db_type AND kind:vm AND ocp_version:$ocp_version')
+              + elasticsearch.withQuery('_exists_:tpm AND db_type:$db_type AND kind:vm AND ocp_version:$ocp_version AND storage_type:$storage_type')
               + elasticsearch.withRefId('A')
               + elasticsearch.withTimeField('timestamp')
             ])
@@ -792,7 +801,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
                 + elasticsearch.metrics.MetricAggregationWithSettings.Average.settings.withScript('_value/1000')
                 + elasticsearch.metrics.MetricAggregationWithSettings.Average.withType('avg')
               ])
-              + elasticsearch.withQuery('_exists_:scale AND _exists_:vm_name_num AND _exists_:tpm AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version')
+              + elasticsearch.withQuery('_exists_:scale AND _exists_:vm_name_num AND _exists_:tpm AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type')
               + elasticsearch.withRefId('A')
               + elasticsearch.withTimeField('timestamp')
             ])
@@ -1533,7 +1542,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
                 + elasticsearch.bucketAggs.Terms.withType('terms'),
 
                 elasticsearch.bucketAggs.Terms.withField('scale')
-                + elasticsearch.bucketAggs.Terms.withId('6')
+                + elasticsearch.bucketAggs.Terms.withId('8')
                 + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
                 + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
                 + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
@@ -1798,7 +1807,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
                 + elasticsearch.bucketAggs.Terms.withType('terms'),
 
                 elasticsearch.bucketAggs.Terms.withField('scale')
-                + elasticsearch.bucketAggs.Terms.withId('6')
+                + elasticsearch.bucketAggs.Terms.withId('8')
                 + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
                 + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
                 + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
@@ -2167,85 +2176,10 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
               ])
 
-              +elasticsearch.withQuery("!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version")
+              +elasticsearch.withQuery("!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type")
               +elasticsearch.withRefId('A')
               +elasticsearch.withTimeField('timestamp'),
 
-              ////
-
-              elasticsearch.withAlias('{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s')
-
-              + elasticsearch.withBucketAggs([
-                elasticsearch.bucketAggs.Terms.withField('block_size.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('2')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('asc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('io_operation.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('3')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('asc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('storage_type.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('6')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('kind.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('4')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('scale')
-                + elasticsearch.bucketAggs.Terms.withId('6')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('vm_os_version.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('7')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.DateHistogram.withField('timestamp')
-                + elasticsearch.bucketAggs.DateHistogram.withId('5')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withInterval('auto')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withMinDocCount('0')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withTimeZone('utc')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withTrimEdges('0')
-                + elasticsearch.bucketAggs.DateHistogram.withType('date_histogram')
-
-              ])
-
-              + elasticsearch.withHide(false)
-              + elasticsearch.withMetrics([
-                elasticsearch.metrics.MetricAggregationWithSettings.Average.withField('total_iops')
-                + elasticsearch.metrics.MetricAggregationWithSettings.Average.withId('1')
-                + elasticsearch.metrics.MetricAggregationWithSettings.Average.settings.withScript('_value*6')
-                + elasticsearch.metrics.MetricAggregationWithSettings.Average.withType('avg')
-
-              ])
-
-              +elasticsearch.withQuery("scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version")
-              +elasticsearch.withRefId('B')
-              +elasticsearch.withTimeField('timestamp'),
 
             ]),
 
@@ -2359,85 +2293,53 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
               ])
 
-              +elasticsearch.withQuery("!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version")
+              +elasticsearch.withQuery("!scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type")
               +elasticsearch.withRefId('A')
               +elasticsearch.withTimeField('timestamp'),
 
-              ////
 
-              elasticsearch.withAlias('{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s')
+            ]),
 
-              + elasticsearch.withBucketAggs([
-                elasticsearch.bucketAggs.Terms.withField('block_size.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('2')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('asc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
+            ////
 
-                elasticsearch.bucketAggs.Terms.withField('io_operation.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('3')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('asc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('storage_type.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('6')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('kind.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('4')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('scale')
-                + elasticsearch.bucketAggs.Terms.withId('6')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.Terms.withField('vm_os_version.keyword')
-                + elasticsearch.bucketAggs.Terms.withId('7')
-                + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1')
-                + elasticsearch.bucketAggs.Terms.settings.withOrder('desc')
-                + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term')
-                + elasticsearch.bucketAggs.Terms.settings.withSize('10')
-                + elasticsearch.bucketAggs.Terms.withType('terms'),
-
-                elasticsearch.bucketAggs.DateHistogram.withField('timestamp')
-                + elasticsearch.bucketAggs.DateHistogram.withId('5')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withInterval('auto')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withMinDocCount('0')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withTimeZone('utc')
-                + elasticsearch.bucketAggs.DateHistogram.settings.withTrimEdges('0')
-                + elasticsearch.bucketAggs.DateHistogram.withType('date_histogram')
-
-              ])
-
-              + elasticsearch.withHide(false)
-              + elasticsearch.withMetrics([
-                elasticsearch.metrics.MetricAggregationWithSettings.Average.withField('lat_avg_usec')
-                + elasticsearch.metrics.MetricAggregationWithSettings.Average.withId('1')
-                + elasticsearch.metrics.MetricAggregationWithSettings.Average.withType('avg')
-
-              ])
-
-              +elasticsearch.withQuery("scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version")
-              +elasticsearch.withRefId('B')
-              +elasticsearch.withTimeField('timestamp'),
-
+            g.panel.stateTimeline.new('FIO IOPS (Scale)')
+            + stateTimeline.queryOptions.withDatasource('Elasticsearch-fio-results')
+            + stateTimeline.standardOptions.color.withMode('thresholds')
+            + stateTimeline.fieldConfig.defaults.custom.withFillOpacity(70)
+            + stateTimeline.fieldConfig.defaults.custom.withLineWidth(0)
+            + stateTimeline.fieldConfig.defaults.withMappings([])
+            + stateTimeline.standardOptions.withMin(0)
+            + stateTimeline.fieldConfig.defaults.thresholds.withMode('percentage')
+            + stateTimeline.fieldConfig.defaults.thresholds.withSteps([
+              stateTimeline.thresholdStep.withColor('dark-red'),
+              stateTimeline.thresholdStep.withColor('semi-dark-orange') + stateTimeline.thresholdStep.withValue(50),
+              stateTimeline.thresholdStep.withColor('light-green') + stateTimeline.thresholdStep.withValue(80),
+              stateTimeline.thresholdStep.withColor('dark-green') + stateTimeline.thresholdStep.withValue(90),
+              stateTimeline.thresholdStep.withColor('dark-blue') + stateTimeline.thresholdStep.withValue(100)
+            ])
+            + stateTimeline.fieldConfig.withOverrides([])
+            + stateTimeline.gridPos.withH(36)
+            + stateTimeline.gridPos.withW(24)
+            + stateTimeline.gridPos.withX(0)
+            + stateTimeline.gridPos.withY(88)
+            + stateTimeline.withId(25)
+            + stateTimeline.withInterval('1d')
+            + stateTimeline.options.withAlignValue('center')
+            + stateTimeline.options.legend.withDisplayMode('list')
+            + stateTimeline.options.legend.withPlacement('bottom')
+            + stateTimeline.options.withMergeValues(value = false)
+            + stateTimeline.options.withRowHeight(value = 0.9)
+            + stateTimeline.options.withShowValue('always')
+            + stateTimeline.options.tooltip.withMode('single')
+            + g.panel.stateTimeline.withTargets([
+              elasticsearch.withAlias('{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s : {{term storage_type.keyword}}')
+              + elasticsearch.withBucketAggs([ elasticsearch.bucketAggs.Terms.withField('block_size.keyword') + elasticsearch.bucketAggs.Terms.withId('2') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('asc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('io_operation.keyword') + elasticsearch.bucketAggs.Terms.withId('3') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('asc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('storage_type.keyword') + elasticsearch.bucketAggs.Terms.withId('6') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('kind.keyword') + elasticsearch.bucketAggs.Terms.withId('4') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('scale') + elasticsearch.bucketAggs.Terms.withId('8') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('vm_os_version.keyword') + elasticsearch.bucketAggs.Terms.withId('7') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.DateHistogram.withField('timestamp') + elasticsearch.bucketAggs.DateHistogram.withId('5') + elasticsearch.bucketAggs.DateHistogram.settings.withInterval('auto') + elasticsearch.bucketAggs.DateHistogram.settings.withMinDocCount('0') + elasticsearch.bucketAggs.DateHistogram.settings.withTimeZone('utc') + elasticsearch.bucketAggs.DateHistogram.settings.withTrimEdges('0') + elasticsearch.bucketAggs.DateHistogram.withType('date_histogram') ])
+              + elasticsearch.withHide(false) + elasticsearch.withMetrics([ elasticsearch.metrics.MetricAggregationWithSettings.Average.withField('total_iops') + elasticsearch.metrics.MetricAggregationWithSettings.Average.withId('1') + elasticsearch.metrics.MetricAggregationWithSettings.Average.settings.withScript('_value*6') + elasticsearch.metrics.MetricAggregationWithSettings.Average.withType('avg') ])
+              +elasticsearch.withQuery("scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type") +elasticsearch.withRefId('A') +elasticsearch.withTimeField('timestamp'),
+            ]),
+            ////
+            g.panel.stateTimeline.new('FIO Latency (Scale)')
+            + stateTimeline.queryOptions.withDatasource('Elasticsearch-fio-results') + g.panel.stateTimeline.withDescription('Lower is better') + stateTimeline.standardOptions.color.withMode('thresholds') + stateTimeline.fieldConfig.defaults.custom.withFillOpacity(70) + stateTimeline.fieldConfig.defaults.custom.withLineWidth(0) + stateTimeline.fieldConfig.defaults.withDecimals(1) + stateTimeline.fieldConfig.defaults.withMappings([]) + stateTimeline.standardOptions.withMax(-1) + stateTimeline.fieldConfig.defaults.thresholds.withMode('percentage') + stateTimeline.fieldConfig.defaults.thresholds.withSteps([ stateTimeline.thresholdStep.withColor('dark-blue'), stateTimeline.thresholdStep.withColor('dark-green') + stateTimeline.thresholdStep.withValue(1), stateTimeline.thresholdStep.withColor('super-light-green') + stateTimeline.thresholdStep.withValue(10), stateTimeline.thresholdStep.withColor('semi-dark-orange') + stateTimeline.thresholdStep.withValue(50), stateTimeline.thresholdStep.withColor('dark-red') + stateTimeline.thresholdStep.withValue(80), ]) + stateTimeline.fieldConfig.withOverrides([]) + stateTimeline.gridPos.withH(36) + stateTimeline.gridPos.withW(24) + stateTimeline.gridPos.withX(0) + stateTimeline.gridPos.withY(124) + stateTimeline.withId(26) + stateTimeline.withInterval('1d') + stateTimeline.options.withAlignValue('center') + stateTimeline.options.legend.withDisplayMode('list') + stateTimeline.options.legend.withPlacement('bottom') + stateTimeline.options.withMergeValues(value = false) + stateTimeline.options.withRowHeight(value = 0.9) + stateTimeline.options.withShowValue('always') + stateTimeline.options.tooltip.withMode('single') + g.panel.stateTimeline.withTargets([ elasticsearch.withAlias('{{term vm_os_version.keyword}} : {{term block_size.keyword}} : {{term io_operation.keyword}} : {{term scale}} {{term kind.keyword}}s : {{term storage_type.keyword}}') + elasticsearch.withBucketAggs([ elasticsearch.bucketAggs.Terms.withField('block_size.keyword') + elasticsearch.bucketAggs.Terms.withId('2') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('asc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('io_operation.keyword') + elasticsearch.bucketAggs.Terms.withId('3') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('asc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('storage_type.keyword') + elasticsearch.bucketAggs.Terms.withId('6') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('kind.keyword') + elasticsearch.bucketAggs.Terms.withId('4') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('scale') + elasticsearch.bucketAggs.Terms.withId('8') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.Terms.withField('vm_os_version.keyword') + elasticsearch.bucketAggs.Terms.withId('7') + elasticsearch.bucketAggs.Terms.settings.withMinDocCount('1') + elasticsearch.bucketAggs.Terms.settings.withOrder('desc') + elasticsearch.bucketAggs.Terms.settings.withOrderBy('_term') + elasticsearch.bucketAggs.Terms.settings.withSize('10') + elasticsearch.bucketAggs.Terms.withType('terms'), elasticsearch.bucketAggs.DateHistogram.withField('timestamp') + elasticsearch.bucketAggs.DateHistogram.withId('5') + elasticsearch.bucketAggs.DateHistogram.settings.withInterval('auto') + elasticsearch.bucketAggs.DateHistogram.settings.withMinDocCount('0') + elasticsearch.bucketAggs.DateHistogram.settings.withTimeZone('utc') + elasticsearch.bucketAggs.DateHistogram.settings.withTrimEdges('0') + elasticsearch.bucketAggs.DateHistogram.withType('date_histogram') ]) + elasticsearch.withHide(false) + elasticsearch.withMetrics([ elasticsearch.metrics.MetricAggregationWithSettings.Average.withField('lat_avg_usec') + elasticsearch.metrics.MetricAggregationWithSettings.Average.withId('1') + elasticsearch.metrics.MetricAggregationWithSettings.Average.withType('avg') ]) +elasticsearch.withQuery("scale AND kind:$kind AND block_size:$fio_block_size AND io_operation:$fio_io_operation AND ocp_version:$ocp_version AND vm_os_version:$vm_os_version AND storage_type:$storage_type") +elasticsearch.withRefId('A') +elasticsearch.withTimeField('timestamp'),
             ]),
 
         ]),
@@ -3435,7 +3337,7 @@ g.dashboard.new('PerfCI-Regression-Summary')
 
 
               ])
-              + elasticsearch.withQuery('_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind')
+              + elasticsearch.withQuery('_exists_:tpm AND db_type:$db_type AND current_worker:$current_worker AND kind:$kind AND storage_type:$storage_type')
               + elasticsearch.withRefId('A')
               + elasticsearch.withTimeField('timestamp')
             ]),
