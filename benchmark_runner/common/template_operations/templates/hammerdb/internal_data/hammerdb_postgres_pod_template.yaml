@@ -20,7 +20,7 @@ spec:
         - /dev/disk/by-id/{{ lso_disk_id }}
 ---
 {%- endif %}
-{%- if storage_type == 'lso' or odf_pvc == True %}
+{%- if storage_type == 'lso' or odf_pvc == True or storage_type == 'lvms' %}
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
@@ -30,11 +30,15 @@ metadata:
     name: postgres-persistent-storage
     {%- endif %}
     namespace: benchmark-runner
+    {%- if storage_type == 'lvms' %}
+    annotations:
+      volume.kubernetes.io/selected-node: {{ scale_node if scale_node else lvms_node }}
+    {%- endif %}
 spec:
     {%- if storage_type == 'lso' %}
     storageClassName: local-sc
     {%- else %}
-    storageClassName: ocs-storagecluster-ceph-rbd
+    storageClassName: {{ storage_class }}
     {%- endif %}
     accessModes: [ "ReadWriteOnce" ]
     volumeMode: Filesystem
@@ -90,7 +94,17 @@ spec:
         {%- endif %}
         type: postgres-database-server
     spec:
-      {%- if pin_node2 %}
+      {%- if storage_type == 'lvms' %}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - "{{ scale_node if scale_node else lvms_node }}"
+      {%- elif pin_node2 %}
       nodeSelector:
         kubernetes.io/hostname: "{{ pin_node2 }}"
       {%- endif %}
@@ -124,7 +138,7 @@ spec:
             - name: postgres-custom-config
               mountPath: /opt/app-root/src/postgresql-cfg/perf.conf
               subPath: custom.perf.conf
-            {%- if storage_type == 'lso' or odf_pvc == True %}
+            {%- if storage_type == 'lso' or odf_pvc == True or storage_type == 'lvms' %}
             - name: postgres-persistent-storage
               mountPath: /var/lib/pgsql/data
               readOnly: false
@@ -137,7 +151,7 @@ spec:
             {%- else -%}
             name: postgres-custom-config
             {%- endif %}
-        {%- if storage_type == 'lso' or odf_pvc == True %}
+        {%- if storage_type == 'lso' or odf_pvc == True or storage_type == 'lvms' %}
         - name: postgres-persistent-storage
           persistentVolumeClaim:
             {% if scale -%}
@@ -186,9 +200,15 @@ metadata:
     benchmark-uuid: {{ uuid }}
 spec:
   restartPolicy: Never
-  {%- if pin_node1 %}
+  {%- if storage_type == 'lvms' %}
+  nodeName: {{ scale_node if scale_node else lvms_node }}
+  {%- elif pin_node1 or scale_node %}
   nodeSelector:
+    {%- if scale %}
+    kubernetes.io/hostname: "{{ scale_node }}"
+    {%- else %}
     kubernetes.io/hostname: "{{ pin_node1 }}"
+    {%- endif %}
   {%- endif %}
   volumes:
     - name: hammerdb-creator
