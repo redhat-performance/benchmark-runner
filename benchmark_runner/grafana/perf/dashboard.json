@@ -2843,7 +2843,7 @@
                "placement": "bottom"
             },
             "mergeValues": true,
-            "rowHeight": 0.85,
+            "rowHeight": 0.84999999999999998,
             "showValue": "always",
             "tooltip": {
                "mode": "single"
@@ -2949,7 +2949,7 @@
                   {
                      "field": "odf_disk_count",
                      "id": "1",
-                     "settings": {},
+                     "settings": { },
                      "type": "max"
                   }
                ],
@@ -2974,7 +2974,7 @@
                   {
                      "field": "status#",
                      "id": "1",
-                     "settings": {},
+                     "settings": { },
                      "type": "max"
                   }
                ],
@@ -3008,7 +3008,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3035,7 +3035,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 38,
@@ -3059,7 +3059,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3164,7 +3164,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3191,7 +3191,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 13,
@@ -3215,7 +3215,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3309,7 +3309,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3336,7 +3336,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 38,
@@ -3353,7 +3353,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3462,7 +3462,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -3489,7 +3489,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 15,
@@ -3513,7 +3513,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3577,7 +3577,7 @@
                         {
                            "field": "norm_ltcy",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "avg"
                         }
                      ],
@@ -3601,7 +3601,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3628,7 +3628,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 15,
@@ -3651,7 +3651,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3737,7 +3737,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3764,7 +3764,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 6,
@@ -3787,7 +3787,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3863,7 +3863,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 0,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -3890,7 +3890,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 10,
@@ -3907,7 +3907,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -3945,7 +3945,7 @@
                         {
                            "field": "cpu_events_avg",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "avg"
                         }
                      ],
@@ -3970,7 +3970,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 2,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -3997,7 +3997,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 10,
@@ -4014,7 +4014,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4052,7 +4052,7 @@
                         {
                            "field": "cpu_latency_95th",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "avg"
                         }
                      ],
@@ -4077,7 +4077,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 0,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -4104,7 +4104,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 10,
@@ -4121,7 +4121,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4159,7 +4159,7 @@
                         {
                            "field": "memory_throughput_mib",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "avg"
                         }
                      ],
@@ -4184,7 +4184,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 2,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -4211,7 +4211,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 10,
@@ -4228,7 +4228,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4266,7 +4266,7 @@
                         {
                            "field": "memory_latency_95th",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "avg"
                         }
                      ],
@@ -4303,7 +4303,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -4330,7 +4330,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 48,
@@ -4358,7 +4358,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4576,7 +4576,7 @@
                         {
                            "field": "total_CPU",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "max"
                         }
                      ],
@@ -4601,7 +4601,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -4628,7 +4628,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 50,
@@ -4656,7 +4656,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -4753,7 +4753,7 @@
                         {
                            "field": "total_CPU",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "max"
                         }
                      ],
@@ -4874,7 +4874,7 @@
                         {
                            "field": "total_CPU",
                            "id": "1",
-                           "settings": {},
+                           "settings": { },
                            "type": "max"
                         }
                      ],
@@ -4899,7 +4899,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -4926,7 +4926,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 10,
@@ -4954,7 +4954,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5100,7 +5100,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -5127,7 +5127,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 36,
@@ -5144,7 +5144,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5250,7 +5250,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -5277,7 +5277,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 36,
@@ -5294,7 +5294,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5398,7 +5398,7 @@
                         "fillOpacity": 70,
                         "lineWidth": 0
                      },
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -5425,7 +5425,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 36,
@@ -5442,7 +5442,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5563,7 +5563,7 @@
                         "lineWidth": 0
                      },
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "max": -1,
                      "thresholds": {
                         "mode": "percentage",
@@ -5590,7 +5590,7 @@
                         ]
                      }
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 36,
@@ -5607,7 +5607,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5778,7 +5778,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 10,
@@ -5802,7 +5802,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -5978,7 +5978,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 3,
@@ -6002,7 +6002,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6089,7 +6089,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 5,
@@ -6113,7 +6113,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6212,7 +6212,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 19,
@@ -6236,7 +6236,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6456,7 +6456,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 5,
@@ -6480,7 +6480,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6578,7 +6578,7 @@
                      },
                      "unit": "none"
                   },
-                  "overrides": []
+                  "overrides": [ ]
                },
                "gridPos": {
                   "h": 9,
@@ -6602,7 +6602,7 @@
                      "placement": "bottom"
                   },
                   "mergeValues": false,
-                  "rowHeight": 0.9,
+                  "rowHeight": 0.90000000000000002,
                   "showValue": "always",
                   "tooltip": {
                      "mode": "single"
@@ -6678,7 +6678,7 @@
                "datasource": "Elasticsearch-hammerdb-results",
                "fieldConfig": {
                   "defaults": {
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -6826,7 +6826,7 @@
                      "show": false
                   },
                   "showHeader": true,
-                  "sortBy": []
+                  "sortBy": [ ]
                },
                "pluginVersion": "v10.0.0",
                "targets": [
@@ -6923,7 +6923,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7071,7 +7071,7 @@
                      "show": false
                   },
                   "showHeader": true,
-                  "sortBy": []
+                  "sortBy": [ ]
                },
                "pluginVersion": "v10.0.0",
                "targets": [
@@ -7157,7 +7157,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7317,7 +7317,7 @@
                      "show": false
                   },
                   "showHeader": true,
-                  "sortBy": []
+                  "sortBy": [ ]
                },
                "pluginVersion": "v10.0.0",
                "targets": [
@@ -7378,8 +7378,8 @@
                         "excludeByName": {
                            "Average": true
                         },
-                        "indexByName": {},
-                        "renameByName": {}
+                        "indexByName": { },
+                        "renameByName": { }
                      }
                   }
                ],
@@ -7391,7 +7391,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7633,7 +7633,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7797,7 +7797,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -7961,7 +7961,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -8135,8 +8135,8 @@
                         "excludeByName": {
                            "Average": true
                         },
-                        "indexByName": {},
-                        "renameByName": {}
+                        "indexByName": { },
+                        "renameByName": { }
                      }
                   }
                ],
@@ -8148,7 +8148,7 @@
                "fieldConfig": {
                   "defaults": {
                      "decimals": 1,
-                     "mappings": [],
+                     "mappings": [ ],
                      "min": 0,
                      "thresholds": {
                         "mode": "percentage",
@@ -8366,8 +8366,8 @@
                         "excludeByName": {
                            "Average": true
                         },
-                        "indexByName": {},
-                        "renameByName": {}
+                        "indexByName": { },
+                        "renameByName": { }
                      }
                   }
                ],
@@ -8429,7 +8429,7 @@
    "refresh": "",
    "schemaVersion": 34,
    "style": "dark",
-   "tags": [],
+   "tags": [ ],
    "templating": {
       "list": [
          {
@@ -8568,7 +8568,7 @@
       "from": "now-45d",
       "to": "now"
    },
-   "timepicker": {},
+   "timepicker": { },
    "timezone": "",
    "title": "PerfCI-Regression-Summary",
    "uid": "T4775LKnzzmichey",
