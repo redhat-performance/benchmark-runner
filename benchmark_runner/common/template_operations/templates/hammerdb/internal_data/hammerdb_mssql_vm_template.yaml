@@ -90,7 +90,7 @@ spec:
         - /dev/disk/by-id/{{ lso_disk_id }}
 ---
 {%- endif %}
-{%- if storage_type == 'lso' or odf_pvc == True %}
+{%- if storage_type == 'lso' or odf_pvc == True or storage_type == 'lvms' %}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -100,6 +100,10 @@ metadata:
   name: hammerdb-mssql-pvc-claim
   {%- endif %}
   namespace: benchmark-runner
+  {%- if storage_type == 'lvms' %}
+  annotations:
+    volume.kubernetes.io/selected-node: {{ scale_node if scale_node else lvms_node }}
+  {%- endif %}
 spec:
   {%- if storage_type == 'lso' %}
   storageClassName: local-sc
@@ -137,7 +141,18 @@ spec:
       labels:
         kubevirt-vm: hammerdb-mssql
     spec:
-      {%- if pin_node2 %}
+      evictionStrategy: {% if storage_type == 'lvms' or storage_type == 'lso' or odf_pvc == True or pin_node2 %}None{% else %}LiveMigrate{% endif %}
+      {%- if storage_type == 'lvms' %}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchFields:
+                  - key: metadata.name
+                    operator: In
+                    values:
+                      - "{{ scale_node if scale_node else lvms_node }}"
+      {%- elif pin_node2 %}
       nodeSelector:
         kubernetes.io/hostname: "{{ pin_node2 }}"
       {%- endif %}
@@ -153,7 +168,7 @@ spec:
             - disk:
                 bus: virtio
               name: cloudinitdisk
-            {%- if storage_type == 'lso' or odf_pvc == True %}
+            {%- if storage_type == 'lso' or odf_pvc == True or storage_type == 'lvms' %}
             - disk:
                 bus: virtio
               name: data-volume
@@ -182,7 +197,7 @@ spec:
             secretRef:
               name: hammerdb-mssql-cloudinit
           name: cloudinitdisk
-        {%- if storage_type == 'lso' or odf_pvc == True %}
+        {%- if storage_type == 'lso' or odf_pvc == True or storage_type == 'lvms' %}
         - persistentVolumeClaim:
             {% if scale -%}
             claimName: hammerdb-mssql-pvc-claim-{{ scale }}
