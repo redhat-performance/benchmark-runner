@@ -1,5 +1,6 @@
 
 import os
+import re
 import time
 import yaml
 import sys
@@ -12,6 +13,22 @@ from jinja2 import Template, TemplateSyntaxError
 from benchmark_runner.common.template_operations.render_yaml_from_template import render_yaml_file
 from benchmark_runner.common.logger.logger_time_stamp import logger_time_stamp, logger
 from benchmark_runner.main.environment_variables import environment_variables
+
+
+WINDOWS_2K25_PREFERENCE = 'windows.2k25.virtio'
+# Windows Server 2025 is named either 2k25 or 2025 in the image file name
+_WINDOWS_2K25_PATTERN = re.compile(r'2k25|2025')
+
+
+def get_windows_vm_preference(windows_os: str) -> str:
+    """
+    Return the KubeVirt cluster preference matching a Windows image name
+    :param windows_os: image name without extension, e.g. windows_server_2k25
+    :return: preference name for Windows Server 2025, empty for anything else
+    """
+    if windows_os and _WINDOWS_2K25_PATTERN.search(windows_os.lower()):
+        return WINDOWS_2K25_PREFERENCE
+    return ''
 
 
 class TemplateOperations:

@@ -6,6 +6,9 @@ metadata:
     kubevirt.io/vm: winmssql-vm-deadbeef
   namespace: benchmark-runner
 spec:
+  # Guest defaults (virtio buses, TPM, Hyper-V features) matching the image in WINDOWS_URL
+  preference:
+    name: windows.2k25.virtio
   runStrategy: Halted
   template:
     metadata:
@@ -134,7 +137,7 @@ spec:
         storageClassName: lvms-nvme
       source:
         s3:
-          url: http://localhost:8083/winmssql2022.qcow2
+          url: http://localhost:8083/windows_server_2k25.qcow2
           secretRef: s3-test-credentials
   - metadata:
       annotations:
