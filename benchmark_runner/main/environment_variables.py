@@ -130,6 +130,8 @@ class EnvironmentVariables:
                                                          'hammerdb_pod_mssql', 'hammerdb_vm_mssql',
                                                          'hammerdb_pod_mssql_lso', 'hammerdb_vm_mssql_lso',
                                                          'hammerdb_pod_mssql_ephemeral', 'hammerdb_vm_mssql_ephemeral',
+                                                         'hammerdb_pod_mssql_lvms', 'hammerdb_vm_mssql_lvms',
+                                                         'hammerdb_pod_mssql_lvms_scale', 'hammerdb_vm_mssql_lvms_scale',
                                                          'hammerdb_vm_mariadb_scale',
                                                          'hammerdb_vm_postgres_scale',
                                                          'hammerdb_vm_mssql_scale',
